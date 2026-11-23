@@ -23,6 +23,11 @@ assert(
 );
 
 const guardedMutationRoutes = [
+  'app/api/admin/transparency/route.ts',
+  'app/api/admin/transparency/feedback/route.ts',
+  'app/api/admin/transparency/intake/route.ts',
+  'app/api/admin/transparency/pdf/route.ts',
+  'app/api/transparency/feedback/route.ts',
   'app/api/admin/routes/route.ts',
   'app/api/admin/access/route.ts',
   'app/api/admin/tickets/route.ts',
@@ -38,6 +43,9 @@ const guardedMutationRoutes = [
   'app/api/hub/commute/submit/route.ts',
   'app/api/hub/commute/issue/route.ts',
   'app/api/hub/commute/vote/route.ts',
+  'app/api/hub/commute/live/route.ts',
+  'app/api/hub/commute/live/confirm/route.ts',
+  'app/api/admin/commute-live/route.ts',
   'app/api/hub/lost-found/route.ts',
   'app/api/hub/lost-found/[itemId]/comments/route.ts',
   'app/api/admin/directory/route.ts',

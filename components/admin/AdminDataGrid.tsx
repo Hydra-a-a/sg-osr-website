@@ -101,12 +101,12 @@ export default function AdminDataGrid<TRecord>({
                 aria-selected={selected}
                 onClick={() => selectRow(row)}
                 onKeyDown={(event) => handleRowKeyDown(event, row)}
-                className={`cursor-pointer align-top outline-none transition focus-visible:bg-amber-200/[0.08] ${selected ? 'bg-amber-200/[0.1]' : 'hover:bg-white/[0.04]'}`}
+                className={`cursor-pointer align-top outline-none transition focus-visible:bg-amber-200/[0.08] ${selected ? 'bg-amber-200/[0.1]' : 'hover:bg-white/[0.035]'}`}
             >
                 {columns.map((column) => {
                     const secondary = column.priority === 'secondary';
                     return (
-                        <td key={column.key} className={`${column.className || ''} ${secondary && !showSecondary ? 'hidden' : ''} px-3 py-3.5 text-slate-200`}>
+                        <td key={column.key} className={`${column.className || ''} ${secondary && !showSecondary ? 'hidden' : ''} px-3 py-3 text-slate-200`}>
                             {column.render ? column.render(row) : column.getValue(row)}
                         </td>
                     );
@@ -140,7 +140,7 @@ export default function AdminDataGrid<TRecord>({
     return (
         <div className="min-w-0">
             <div className="flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
-                <label className="flex min-h-11 min-w-0 flex-1 items-center gap-2 border border-white/10 bg-black/10 px-3 text-sm text-slate-300 focus-within:border-amber-200/50">
+                <label className="flex min-h-10 min-w-0 flex-1 items-center gap-2 rounded-md border border-white/10 bg-slate-950/40 px-3 text-sm text-slate-300 focus-within:border-amber-200/60 focus-within:ring-2 focus-within:ring-amber-200/15">
                     <Search size={16} aria-hidden="true" />
                     <span className="sr-only">{searchPlaceholder}</span>
                     <input
@@ -156,11 +156,11 @@ export default function AdminDataGrid<TRecord>({
                 </label>
                 <div className="flex flex-wrap items-center gap-2">
                     <details className="relative">
-                        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 border border-white/10 px-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200">
+                        <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-md border border-white/10 px-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200">
                             <Columns3 size={16} aria-hidden="true" />
                             View
                         </summary>
-                        <div className="absolute right-0 z-20 mt-2 w-52 border border-white/10 bg-[#111e32] p-3 text-sm shadow-xl">
+                        <div className="absolute right-0 z-20 mt-2 w-52 rounded-md border border-white/10 bg-[#141f30] p-3 text-sm shadow-[0_12px_24px_rgba(0,0,0,0.24)]">
                             <label className="flex items-center justify-between gap-3 text-slate-200">
                                 <span>Secondary columns</span>
                                 <input type="checkbox" checked={showSecondary} onChange={(event) => setShowSecondary(event.target.checked)} className="accent-amber-300" />
@@ -172,9 +172,9 @@ export default function AdminDataGrid<TRecord>({
                 </div>
             </div>
 
-            <div className="mt-4 max-h-[50dvh] overflow-auto overscroll-contain border border-white/10 sm:max-h-[62vh] lg:max-h-[calc(100dvh-18rem)]">
+            <div className="mt-4 max-h-[50dvh] overflow-auto overscroll-contain rounded-md border border-white/10 bg-slate-950/20 sm:max-h-[62vh] lg:max-h-[calc(100dvh-18rem)]">
                 <table className="w-full min-w-[620px] border-collapse text-left text-sm">
-                    <thead className="sticky top-0 z-10 bg-[#101d31] text-[0.68rem] uppercase tracking-[0.12em] text-slate-500">
+                    <thead className="sticky top-0 z-10 bg-[#141f30] text-[0.68rem] uppercase tracking-[0.12em] text-slate-500">
                         <tr>
                             {columns.map((column) => {
                                 const secondary = column.priority === 'secondary';
@@ -205,8 +205,8 @@ export default function AdminDataGrid<TRecord>({
             <div className="flex flex-wrap items-center justify-between gap-3 pt-4 text-xs text-slate-500">
                 <span>{filteredRows.length} record{filteredRows.length === 1 ? '' : 's'} · page {activePage} of {pageCount}</span>
                 <div className="flex items-center gap-2">
-                    <button type="button" onClick={() => { const nextPage = Math.max(1, activePage - 1); setPage(nextPage); syncQuery({ page: nextPage }); }} disabled={activePage === 1} className="min-h-10 border border-white/10 px-3 text-slate-300 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40">Previous</button>
-                    <button type="button" onClick={() => { const nextPage = Math.min(pageCount, activePage + 1); setPage(nextPage); syncQuery({ page: nextPage }); }} disabled={activePage === pageCount} className="min-h-10 border border-white/10 px-3 text-slate-300 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40">Next</button>
+                    <button type="button" onClick={() => { const nextPage = Math.max(1, activePage - 1); setPage(nextPage); syncQuery({ page: nextPage }); }} disabled={activePage === 1} className="min-h-10 rounded-md border border-white/10 px-3 text-slate-300 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 disabled:cursor-not-allowed disabled:opacity-40">Previous</button>
+                    <button type="button" onClick={() => { const nextPage = Math.min(pageCount, activePage + 1); setPage(nextPage); syncQuery({ page: nextPage }); }} disabled={activePage === pageCount} className="min-h-10 rounded-md border border-white/10 px-3 text-slate-300 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 disabled:cursor-not-allowed disabled:opacity-40">Next</button>
                 </div>
             </div>
         </div>

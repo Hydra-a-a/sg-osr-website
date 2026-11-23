@@ -1,14 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { NoncedStyle } from '@/components/CspNonceProvider';
 import { formatManilaDateTime, formatManilaShortDate } from '@/lib/date-time';
 import {
     AlertCircle,
-    ArrowLeft,
     CheckCircle2,
     ChevronRight,
     Clock3,
@@ -130,34 +128,29 @@ function Timeline({ status }: { status: ProposalStatus }) {
     const currentIndex = TIMELINE_STEPS.findLastIndex((step) => step.activeFor.includes(status));
 
     return (
-        <div className="proposal-card p-6">
-            <h3 className="text-sm font-semibold text-white mb-5">Proposal Timeline</h3>
-            <div className="relative">
-                <div className="absolute left-[15px] top-6 bottom-6 w-px bg-white/10" />
-                <div className="space-y-6">
-                    {TIMELINE_STEPS.map((step, index) => {
-                        const isActive = step.activeFor.includes(status);
-                        const isCurrent = currentIndex === index;
-                        return (
-                            <div key={step.label} className="flex gap-4 relative">
-                                <div className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center z-10 ring-4 ring-[#173252] ${
-                                    isActive
-                                        ? isCurrent && status !== 'Approved' && status !== 'Rejected'
-                                            ? 'bg-sky-400/20 text-sky-200'
-                                            : 'bg-emerald-400/20 text-emerald-200'
-                                        : 'bg-white/5 text-slate-500'
-                                }`}>
-                                    {isActive ? <CheckCircle2 size={16} /> : <Clock3 size={16} />}
-                                </div>
-                                <div className="pt-1 min-w-0">
-                                    <p className={`text-sm font-semibold ${isActive ? 'text-white' : 'text-slate-400'}`}>{step.label}</p>
-                                </div>
+        <section className="border-t border-white/10 pt-4" aria-labelledby="proposal-progress-title">
+            <h3 id="proposal-progress-title" className="sr-only">Proposal progress</h3>
+            <ol className="relative grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 sm:before:absolute sm:before:left-[9%] sm:before:right-[9%] sm:before:top-4 sm:before:h-px sm:before:bg-white/10 sm:before:content-['']">
+                {TIMELINE_STEPS.map((step, index) => {
+                    const isActive = step.activeFor.includes(status);
+                    const isCurrent = currentIndex === index;
+                    return (
+                        <li key={step.label} className="relative flex min-w-0 items-center gap-2 sm:block sm:text-center">
+                            <div className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border sm:mx-auto ${
+                                isActive
+                                    ? isCurrent && status !== 'Approved' && status !== 'Rejected'
+                                        ? 'border-sky-300/30 bg-sky-400/20 text-sky-200'
+                                        : 'border-emerald-300/30 bg-emerald-400/20 text-emerald-200'
+                                    : 'border-white/10 bg-[#173252] text-slate-500'
+                            }`}>
+                                {isActive ? <CheckCircle2 size={15} /> : <Clock3 size={15} />}
                             </div>
-                        );
-                    })}
-                </div>
-            </div>
-        </div>
+                            <p className={`min-w-0 text-xs font-semibold sm:mt-2 ${isActive ? 'text-white' : 'text-slate-400'}`}>{step.label}</p>
+                        </li>
+                    );
+                })}
+            </ol>
+        </section>
     );
 }
 
@@ -372,60 +365,54 @@ export default function ProposalTrackingPage() {
     return (
         <div className="proposal-shell relative overflow-hidden min-h-screen">
             <div className="proposal-noise" aria-hidden="true" />
-            <section className="relative z-10 pt-20 pb-12 md:pt-28 md:pb-16">
+            <section className="relative z-10 pb-4 pt-6">
                 <div className="container-main mx-auto w-full max-w-7xl">
-                    <Link
-                        href="/services/proposals"
-                        className="inline-flex items-center gap-2 text-sm font-medium text-slate-200 hover:text-white transition-colors mb-8"
-                    >
-                        <ArrowLeft size={16} /> Return to Proposal Submission
-                    </Link>
-
-                    <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-end mb-10">
+                    <header className="mb-6 flex flex-col gap-4 border-b border-white/10 pb-4 md:flex-row md:items-end md:justify-between">
                         <div>
-                            <h1 className="page-header-title mb-3 font-bold text-white">Track a proposal</h1>
-                            <p className="max-w-2xl text-base leading-relaxed text-slate-200">
+                            <h1 className="text-[28px] font-bold leading-tight tracking-tight text-white md:text-[32px]">Track a proposal</h1>
+                            <p className="mt-1 text-sm text-slate-200">
                                 View proposal status, decisions, and reviewer feedback.
                             </p>
                         </div>
 
-                        <div className="proposal-panel p-5 md:p-6">
-                            <p className="text-xs uppercase tracking-[0.16em] text-slate-400 mb-2">Proposal ID</p>
+                        <div className="w-full md:w-auto">
                             <form
                                 onSubmit={(event) => {
                                     event.preventDefault();
                                     handleSelectProposal(query);
                                 }}
-                                className="flex flex-col sm:flex-row gap-3"
+                                className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row"
                             >
-                                <div className="flex items-center gap-2 flex-1 rounded-xl border border-white/10 bg-black/20 px-4">
-                                    <Search size={16} className="text-slate-400" />
+                                <label className="sr-only" htmlFor="proposal-tracker-id">Proposal ID</label>
+                                <div className="flex h-10 min-w-0 items-center gap-2 rounded-lg border border-white/10 bg-black/20 px-3 sm:w-72">
+                                    <Search size={16} className="shrink-0 text-slate-400" />
                                     <input
+                                        id="proposal-tracker-id"
                                         value={query}
                                         onChange={(event) => setQuery(event.target.value)}
-                                        placeholder="PROP-00042"
-                                        className="w-full h-12 bg-transparent outline-none text-white font-mono text-sm placeholder:text-slate-500"
+                                        placeholder="Enter Proposal ID (e.g. PROP-00002)"
+                                        className="min-w-0 flex-1 bg-transparent font-mono text-sm text-white outline-none placeholder:text-slate-500"
                                         spellCheck={false}
                                     />
                                 </div>
                                 <button
                                     type="submit"
                                     disabled={!query.trim() || loadingDetail}
-                                    className="rounded-xl bg-amber-400 text-slate-950 font-semibold px-5 py-3 hover:bg-amber-300 disabled:opacity-60 disabled:cursor-not-allowed transition"
+                                    className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-amber-400 px-3.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/60 disabled:cursor-not-allowed disabled:opacity-60"
                                 >
                                     {loadingDetail ? 'Loading…' : 'Open tracker'}
                                 </button>
                             </form>
                         </div>
-                    </div>
+                    </header>
 
-                    <div className="grid gap-6 xl:grid-cols-[0.84fr_1.16fr]">
+                    <div className="grid items-start gap-5 xl:grid-cols-[0.84fr_1.16fr]">
                         <motion.div
                             initial={{ opacity: 0, x: -10 }}
                             animate={{ opacity: 1, x: 0 }}
-                            className="proposal-card p-5 md:p-6"
+                            className="proposal-card h-fit p-4 md:p-5"
                         >
-                            <div className="flex items-center justify-between gap-4 mb-5">
+                            <div className="mb-4 flex items-center justify-between gap-4">
                                 <div>
                                     <h2 className="text-xl font-semibold text-white">Proposal history</h2>
                                 </div>
@@ -435,11 +422,11 @@ export default function ProposalTrackingPage() {
                             {loadingList ? (
                                 <div className="py-10 text-sm text-slate-400">Loading proposals…</div>
                             ) : proposals.length === 0 ? (
-                                <div className="rounded-2xl border border-dashed border-white/10 bg-white/5 p-6">
+                                <div className="rounded-lg border border-dashed border-white/10 bg-white/5 p-4">
                                     <p className="text-white font-medium">No submitted proposals yet.</p>
                                 </div>
                             ) : (
-                                <div className="space-y-3 max-h-[68vh] overflow-auto pr-1">
+                                <div className="max-h-[68vh] divide-y divide-white/10 overflow-auto border-y border-white/10 pr-1">
                                     {proposals.map((item) => {
                                         const isActive = selectedId === item.proposalId;
                                         return (
@@ -447,25 +434,20 @@ export default function ProposalTrackingPage() {
                                                 key={item.proposalId}
                                                 type="button"
                                                 onClick={() => handleSelectProposal(item.proposalId)}
-                                                className={`w-full text-left rounded-2xl border p-4 transition ${
+                                                className={`w-full border-l-2 px-3 py-3 text-left transition focus:outline-none focus:ring-2 focus:ring-inset focus:ring-amber-300/60 ${
                                                     isActive
-                                                        ? 'border-amber-300/40 bg-amber-300/10'
-                                                        : 'border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20'
+                                                        ? 'border-amber-300 bg-amber-300/10'
+                                                        : 'border-transparent hover:border-amber-300/50 hover:bg-white/5'
                                                 }`}
                                             >
-                                                <div className="flex items-start justify-between gap-3">
-                                                    <div className="min-w-0">
-                                                        <p className="text-xs font-mono text-slate-400 mb-1">{item.proposalId}</p>
-                                                        <p className="text-sm md:text-base font-semibold text-white line-clamp-2">{item.title || 'Untitled Proposal'}</p>
-                                                    </div>
-                                                    <span className="text-xs text-slate-300 whitespace-nowrap">
+                                                <div className="flex items-center justify-between gap-3">
+                                                    <p className="font-mono text-xs text-slate-400">{item.proposalId}</p>
+                                                    <span className="rounded-sm border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-slate-200">
                                                         {item.status}
                                                     </span>
                                                 </div>
-                                                <div className="flex items-center justify-between gap-3 mt-3 text-xs text-slate-400">
-                                                    <span>{item.projectType || 'Project'}</span>
-                                                    <span>{formatManilaShortDate(item.submittedAt)}</span>
-                                                </div>
+                                                <p className="mt-1.5 line-clamp-1 text-sm font-semibold text-white">{item.title || 'Untitled Proposal'}</p>
+                                                <p className="mt-1 text-xs text-slate-400">{item.projectType || 'Project'} · {formatManilaShortDate(item.submittedAt)}</p>
                                             </button>
                                         );
                                     })}
@@ -476,10 +458,10 @@ export default function ProposalTrackingPage() {
                         <motion.div
                             initial={{ opacity: 0, x: 10 }}
                             animate={{ opacity: 1, x: 0 }}
-                            className="space-y-6"
+                            className="space-y-5"
                         >
                             {error ? (
-                                <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-5 text-red-200">
+                                <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-4 text-red-200">
                                     <div className="flex gap-3">
                                         <AlertCircle size={18} className="mt-0.5 shrink-0" />
                                         <div>
@@ -491,72 +473,72 @@ export default function ProposalTrackingPage() {
                             ) : null}
 
                             {!proposal && !error ? (
-                                <div className="proposal-card p-8">
+                                <div className="proposal-card p-5">
                                     <p className="text-white font-medium">Select a proposal to view its tracker.</p>
                                 </div>
                             ) : null}
 
                             {proposal ? (
                                 <>
-                                    <div className="proposal-card p-6 md:p-7 relative overflow-hidden">
-                                        <div className="relative">
-                                            <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
-                                                <div>
-                                                    <p className="text-xs font-mono text-slate-400 mb-1">{proposal.proposalId}</p>
-                                                    <h2 className="text-2xl md:text-3xl font-bold text-white leading-tight">{proposal.title}</h2>
-                                                    <p className="text-sm text-slate-300 mt-3 max-w-3xl leading-relaxed">{proposal.description}</p>
-                                                </div>
-                                                <span className="text-sm font-semibold text-amber-100">Status: {proposal.status}</span>
+                                    <div className="proposal-card p-5 md:p-6">
+                                        <div className="flex flex-wrap items-start justify-between gap-4">
+                                            <div className="min-w-0">
+                                                <p className="mb-1 font-mono text-xs text-slate-400">{proposal.proposalId}</p>
+                                                <h2 className="text-2xl font-bold leading-tight text-white md:text-3xl">{proposal.title}</h2>
+                                                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300">{proposal.description}</p>
                                             </div>
+                                            <span className="rounded-sm border border-amber-300/25 bg-amber-300/10 px-2.5 py-1 text-xs font-semibold text-amber-100">{proposal.status}</span>
+                                        </div>
 
-                                            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 text-sm">
-                                                <div className="min-w-0 rounded-xl border border-white/10 bg-black/15 px-4 py-3">
-                                                    <p className="text-xs uppercase tracking-[0.12em] text-slate-400 mb-1">Submitted</p>
-                                                    <p className="min-w-0 break-words [overflow-wrap:anywhere] text-white font-medium">{formatManilaDateTime(proposal.submittedAt)}</p>
-                                                </div>
-                                                <div className="min-w-0 rounded-xl border border-white/10 bg-black/15 px-4 py-3">
-                                                    <p className="text-xs uppercase tracking-[0.12em] text-slate-400 mb-1">Type</p>
-                                                    <p className="min-w-0 break-words [overflow-wrap:anywhere] text-white font-medium">{proposal.projectType || 'N/A'}</p>
-                                                </div>
-                                                <div className="min-w-0 rounded-xl border border-white/10 bg-black/15 px-4 py-3">
-                                                    <p className="text-xs uppercase tracking-[0.12em] text-slate-400 mb-1">Category</p>
-                                                    <p className="min-w-0 break-words [overflow-wrap:anywhere] text-white font-medium">{proposal.category || 'Uncategorized'}</p>
-                                                </div>
-                                                <div className="min-w-0 rounded-xl border border-white/10 bg-black/15 px-4 py-3">
-                                                    <p className="text-xs uppercase tracking-[0.12em] text-slate-400 mb-1">Reviewer</p>
-                                                    <p className="min-w-0 break-words [overflow-wrap:anywhere] text-white font-medium">{proposal.updatedBy || 'Awaiting assignment'}</p>
-                                                </div>
+                                        <dl className="mt-5 grid gap-x-5 gap-y-4 border-y border-white/10 py-3 text-sm sm:grid-cols-2 xl:grid-cols-[1.1fr_0.7fr_1.8fr_1.2fr]">
+                                            <div className="min-w-0">
+                                                <dt className="mb-1 text-xs uppercase tracking-[0.12em] text-slate-400">Submitted</dt>
+                                                <dd className="break-words font-medium text-white">{formatManilaDateTime(proposal.submittedAt)}</dd>
                                             </div>
+                                            <div className="min-w-0">
+                                                <dt className="mb-1 text-xs uppercase tracking-[0.12em] text-slate-400">Type</dt>
+                                                <dd className="break-words font-medium text-white">{proposal.projectType || 'N/A'}</dd>
+                                            </div>
+                                            <div className="min-w-0">
+                                                <dt className="mb-1 text-xs uppercase tracking-[0.12em] text-slate-400">Category</dt>
+                                                <dd className="break-words font-medium text-white">{proposal.category || 'Uncategorized'}</dd>
+                                            </div>
+                                            <div className="min-w-0">
+                                                <dt className="mb-1 text-xs uppercase tracking-[0.12em] text-slate-400">Reviewer</dt>
+                                                <dd className="break-words font-medium text-white">{proposal.updatedBy || 'Awaiting assignment'}</dd>
+                                            </div>
+                                        </dl>
 
-                                            <div className="flex flex-wrap gap-3 mt-5">
-                                                {proposal.attachmentUrl ? (
-                                                    <a
-                                                        href={proposal.attachmentUrl}
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                        className="inline-flex items-center gap-2 rounded-xl border border-sky-300/20 bg-sky-300/10 text-sky-100 px-4 py-2.5 text-sm font-semibold hover:bg-sky-300/15 transition"
-                                                    >
-                                                        <FileText size={16} />
-                                                        Open Submitted Document
-                                                    </a>
-                                                ) : null}
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleSelectProposal(proposal.proposalId)}
-                                                    className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 text-white px-4 py-2.5 text-sm font-semibold hover:bg-white/10 transition"
+                                        <div className="mt-4 flex flex-wrap gap-2">
+                                            {proposal.attachmentUrl ? (
+                                                <a
+                                                    href={proposal.attachmentUrl}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    className="inline-flex items-center gap-2 rounded-lg border border-sky-300/20 bg-sky-300/10 px-3.5 py-2 text-sm font-semibold text-sky-100 transition-colors hover:bg-sky-300/15 focus:outline-none focus:ring-2 focus:ring-sky-300/40"
                                                 >
-                                                    Refresh Proposal
-                                                    <ChevronRight size={15} />
-                                                </button>
-                                            </div>
+                                                    <FileText size={16} />
+                                                    Open Submitted Document
+                                                </a>
+                                            ) : null}
+                                            <button
+                                                type="button"
+                                                onClick={() => handleSelectProposal(proposal.proposalId)}
+                                                className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-amber-300/50"
+                                            >
+                                                Refresh Proposal
+                                                <ChevronRight size={15} />
+                                            </button>
+                                        </div>
+
+                                        <div className="mt-5">
+                                            <Timeline status={proposal.status} />
                                         </div>
                                     </div>
 
-                                    <Timeline status={proposal.status} />
 
-
-                                    <div className="proposal-card p-6">
-                                        <div className="flex items-center justify-between gap-4 mb-5">
+                                    <div className="proposal-card p-5">
+                                        <div className="mb-4 flex items-center justify-between gap-4">
                                             <div>
                                                 <h3 className="text-sm font-semibold text-white flex items-center gap-2">
                                                     <MessageSquare size={16} className="text-amber-200" />
@@ -566,22 +548,45 @@ export default function ProposalTrackingPage() {
                                             {loadingComments ? <Loader2 size={18} className="text-slate-300 animate-spin" /> : null}
                                         </div>
                                         {threadError ? (
-                                            <div className="mb-4 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-200">{threadError}</div>
+                                            <div className="mb-4 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2.5 text-sm text-red-200">{threadError}</div>
                                         ) : null}
 
                                         {comments.length === 0 ? (
                                             <p className="text-sm text-slate-400 italic">No discussion entries yet.</p>
                                         ) : (
-                                            <div className="space-y-4 mb-6">
+                                            <div className="mb-5 space-y-3">
                                                 {comments.map((comment) => {
                                                     const isOfficial = comment.authorRole === 'OFFICER';
+                                                    const isStatusUpdate = /^\[Official Status Update\]/i.test(comment.message);
+                                                    if (isStatusUpdate) {
+                                                        return (
+                                                            <div key={comment.commentId} className="border-l-2 border-slate-500/50 bg-black/10 px-3 py-2 text-sm text-slate-300">
+                                                                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                                                                    <span className="font-semibold uppercase tracking-[0.1em]">Official status update</span>
+                                                                    <span>{formatManilaDateTime(comment.timestamp)}</span>
+                                                                </div>
+                                                                <p className="mt-1 leading-5">{comment.message}</p>
+                                                                {comment.attachmentUrl ? (
+                                                                    <a
+                                                                        href={comment.attachmentUrl}
+                                                                        target="_blank"
+                                                                        rel="noreferrer"
+                                                                        className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-sky-200 hover:text-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-300/40"
+                                                                    >
+                                                                        <FileText size={13} />
+                                                                        Open attachment
+                                                                    </a>
+                                                                ) : null}
+                                                            </div>
+                                                        );
+                                                    }
                                                     return (
-                                                        <div key={comment.commentId} className={`rounded-2xl border p-4 ${
+                                                        <div key={comment.commentId} className={`rounded-lg border p-3 ${
                                                             isOfficial
                                                                 ? 'border-emerald-400/20 bg-emerald-400/10'
                                                                 : 'border-white/10 bg-white/5'
                                                         }`}>
-                                                            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                                                            <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                                                                 <div className="flex items-center gap-2">
                                                                     <span className="text-sm font-semibold text-white">
                                                                         {comment.authorName || (isOfficial ? 'OSR Officer' : 'Proposal Submitter')}
@@ -594,13 +599,13 @@ export default function ProposalTrackingPage() {
                                                                 </div>
                                                                 <span className="text-xs text-slate-400">{formatManilaDateTime(comment.timestamp)}</span>
                                                             </div>
-                                                            <p className="text-sm text-slate-100 whitespace-pre-wrap leading-relaxed">{comment.message}</p>
+                                                            <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-100">{comment.message}</p>
                                                             {comment.attachmentUrl ? (
                                                                 <a
                                                                     href={comment.attachmentUrl}
                                                                     target="_blank"
                                                                     rel="noreferrer"
-                                                                    className="inline-flex items-center gap-2 mt-3 text-sm font-medium text-sky-200 hover:text-sky-100"
+                                                                    className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-sky-200 hover:text-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-300/40"
                                                                 >
                                                                     <FileText size={14} />
                                                                     Open attachment
@@ -612,7 +617,7 @@ export default function ProposalTrackingPage() {
                                             </div>
                                         )}
 
-                                        <form onSubmit={handleCommentSubmit} className="space-y-4">
+                                        <form onSubmit={handleCommentSubmit} className="space-y-3">
                                             <div>
                                                 <label htmlFor="proposal-comment" className="block text-sm font-medium text-slate-200 mb-2">Reply</label>
                                                 <textarea
@@ -620,13 +625,13 @@ export default function ProposalTrackingPage() {
                                                     value={message}
                                                     onChange={(event) => setMessage(event.target.value)}
                                                     placeholder="Write a reply or appeal."
-                                                    rows={5}
-                                                    className="w-full rounded-2xl border border-white/10 bg-black/20 text-white px-4 py-3 resize-none outline-none focus:ring-2 focus:ring-amber-300/25 focus:border-amber-300/30"
+                                                    rows={3}
+                                                    className="w-full resize-y rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 text-white outline-none focus:border-amber-300/30 focus:ring-2 focus:ring-amber-300/25"
                                                     disabled={posting}
                                                 />
                                             </div>
 
-                                            <div className="rounded-2xl border border-dashed border-white/10 bg-black/10 p-4">
+                                            <div className="flex flex-col gap-3 border-t border-white/10 pt-3 sm:flex-row sm:items-center sm:justify-between">
                                                 <input
                                                     ref={fileInputRef}
                                                     type="file"
@@ -634,22 +639,21 @@ export default function ProposalTrackingPage() {
                                                     accept=".png,.jpg,.jpeg,.pdf,.doc,.docx"
                                                     onChange={(event) => handleAttachmentChange(event.target.files?.[0] || null)}
                                                 />
-                                                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                                                    <div>
-                                                        <p className="text-sm font-medium text-white">Attachment (optional)</p>
-                                                        <p className="text-xs text-slate-400 mt-1">PNG, JPG, PDF, DOC, or DOCX. Maximum 10MB.</p>
+                                                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">
+                                                    <div className="min-w-0">
+                                                        <p className="text-xs text-slate-400">Optional: PNG, JPG, PDF, DOC/DOCX up to 10MB</p>
                                                         {attachment ? (
-                                                            <p className="text-xs text-amber-200 mt-2">{attachment.name}</p>
+                                                            <p className="mt-1 truncate text-xs text-amber-200">{attachment.name}</p>
                                                         ) : null}
                                                         {attachmentError ? (
-                                                            <p className="text-xs text-red-300 mt-2">{attachmentError}</p>
+                                                            <p className="mt-1 text-xs text-red-300">{attachmentError}</p>
                                                         ) : null}
                                                     </div>
                                                     <div className="flex gap-2">
                                                         <button
                                                             type="button"
                                                             onClick={() => fileInputRef.current?.click()}
-                                                            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 text-white px-4 py-2.5 text-sm font-semibold hover:bg-white/10 transition"
+                                                            className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-amber-300/50"
                                                         >
                                                             <UploadCloud size={16} />
                                                             Choose File
@@ -664,23 +668,23 @@ export default function ProposalTrackingPage() {
                                                                         fileInputRef.current.value = '';
                                                                     }
                                                                 }}
-                                                                className="rounded-xl border border-red-400/20 bg-red-400/10 text-red-100 px-4 py-2.5 text-sm font-semibold hover:bg-red-400/15 transition"
+                                                                className="h-9 rounded-lg border border-red-400/20 bg-red-400/10 px-3 text-sm font-semibold text-red-100 transition-colors hover:bg-red-400/15 focus:outline-none focus:ring-2 focus:ring-red-300/50"
                                                             >
                                                                 Remove
                                                             </button>
                                                         ) : null}
                                                     </div>
                                                 </div>
-                                            </div>
 
-                                            <button
-                                                type="submit"
-                                                disabled={posting || !message.trim()}
-                                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 text-slate-950 font-semibold px-5 py-3 hover:bg-amber-300 disabled:opacity-60 disabled:cursor-not-allowed transition"
-                                            >
-                                                {posting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
-                                                {posting ? 'Sending…' : 'Send reply'}
-                                            </button>
+                                                <button
+                                                    type="submit"
+                                                    disabled={posting || !message.trim()}
+                                                    className="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg bg-amber-400 px-3.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/60 disabled:cursor-not-allowed disabled:opacity-60"
+                                                >
+                                                    {posting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
+                                                    {posting ? 'Sending…' : 'Send reply'}
+                                                </button>
+                                            </div>
                                         </form>
                                     </div>
                                 </>
@@ -719,10 +723,9 @@ export default function ProposalTrackingPage() {
                     z-index: 2;
                 }
 
-                .proposal-card,
-                .proposal-panel {
+                .proposal-card {
                     position: relative;
-                    border-radius: 1.5rem;
+                    border-radius: 1rem;
                     background: linear-gradient(145deg, rgba(12, 22, 36, 0.42), rgba(11, 20, 34, 0.62));
                     border: 1px solid rgba(255, 255, 255, 0.08);
                     box-shadow: 0 20px 50px rgba(4, 10, 22, 0.26);

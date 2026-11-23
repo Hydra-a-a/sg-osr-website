@@ -109,7 +109,7 @@ export default function AdminActionMenu({
     }
 
     function itemClasses(item: AdminActionMenuItem) {
-        return `flex w-full items-start gap-3 px-3 py-2.5 text-left text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-200 ${item.disabled
+        return `flex w-full items-start gap-3 rounded-sm px-3 py-2.5 text-left text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-200 ${item.disabled
             ? 'cursor-not-allowed text-slate-600'
             : item.tone === 'danger'
                 ? 'text-red-100 hover:bg-red-300/10'
@@ -133,7 +133,7 @@ export default function AdminActionMenu({
                 aria-controls={menuId}
                 onClick={() => setOpen((current) => !current)}
                 onKeyDown={handleTriggerKeyDown}
-                className="inline-flex min-h-10 items-center justify-center gap-2 border border-white/10 bg-white/5 px-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-white/10 bg-white/5 px-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
             >
                 {compact ? <MoreHorizontal size={17} aria-hidden="true" /> : <>{label}<ChevronDown size={14} aria-hidden="true" /></>}
                 {compact ? <span className="sr-only">{label}</span> : null}
@@ -146,7 +146,7 @@ export default function AdminActionMenu({
                     role="menu"
                     aria-label={label}
                     onKeyDown={handleMenuKeyDown}
-                    className={`absolute top-[calc(100%+0.5rem)] z-50 min-w-56 border border-white/10 bg-[#101d30] p-1.5 shadow-2xl ${align === 'right' ? 'right-0' : 'left-0'}`}
+                    className={`absolute top-[calc(100%+0.5rem)] z-50 min-w-56 rounded-md border border-white/10 bg-[#141f30] p-1.5 shadow-[0_12px_24px_rgba(0,0,0,0.24)] ${align === 'right' ? 'right-0' : 'left-0'}`}
                 >
                     {items.length === 0 ? (
                         <p className="px-3 py-2 text-sm text-slate-500">No actions available.</p>

@@ -341,21 +341,21 @@ export default function AdminGrievancesPage() {
             key={ticket.ticketId}
             type="button"
             onClick={() => hydrateEditor(ticket)}
-            className={`w-full text-left rounded-xl border p-4 transition ${isActive
-                ? 'border-blue-400/60 bg-blue-500/15'
-                : 'border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20'
+            className={`w-full rounded-md border-l-2 border-y border-r px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${isActive
+                ? 'border-amber-200 bg-amber-200/[0.08]'
+                : 'border-white/10 border-l-transparent bg-slate-900/30 hover:border-l-amber-200/60 hover:bg-white/[0.035]'
             }`}
         >
             <div className="flex items-center justify-between gap-3">
                 <p className="text-sm md:text-base font-semibold text-white">{ticket.ticketId}</p>
-                <span className="text-xs px-2 py-1 rounded-full bg-white/10 text-slate-200 border border-white/10">{ticket.status}</span>
+                <span className="rounded-sm border border-white/10 bg-white/5 px-2 py-1 text-xs text-slate-200">{ticket.status}</span>
             </div>
             <p className="mt-2 text-sm text-slate-300 line-clamp-1">{ticket.subject || 'No subject provided'}</p>
             <div className="mt-2 text-xs text-slate-400 flex flex-wrap gap-3">
                 <span>{ticket.category || 'Uncategorized'}</span>
                 <span>{ticket.campus || 'Campus N/A'}</span>
                 <span>{ticket.submittedAt || 'No timestamp'}</span>
-                <span className="text-blue-200/80">{ticket.officerSendControl || 'Draft'}</span>
+                <span className="text-amber-100/80">{ticket.officerSendControl || 'Draft'}</span>
             </div>
         </button>;
     }
@@ -494,7 +494,7 @@ export default function AdminGrievancesPage() {
         >
 
                     <div className="admin-grievances-workspace mt-8">
-                        <div className="admin-grievances-queue min-h-0 w-full border border-white/10 bg-white/[0.04] p-5 md:p-6 shadow-[0_12px_36px_rgba(0,0,0,0.2)] flex flex-col">
+                        <div className="admin-grievances-queue min-h-0 w-full rounded-md border border-white/10 bg-slate-900/40 p-4 md:p-5 flex flex-col">
                             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
                                 <h2 className="text-xl font-semibold text-white">Sheet-Synced Cases</h2>
                                 <div className="flex w-full flex-col gap-2 sm:flex-row md:w-auto">
@@ -504,7 +504,7 @@ export default function AdminGrievancesPage() {
                                             value={query}
                                             onChange={(event) => setQuery(event.target.value)}
                                             placeholder="Search ticket, subject, category..."
-                                            className="w-full rounded-xl border border-white/10 bg-black/20 text-white placeholder:text-slate-500 pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                                            className="w-full rounded-md border border-white/10 bg-slate-950/40 py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/15"
                                         />
                                     </div>
                                     <AdminViewModeToggle value={viewMode} onChange={setViewMode} allLabel="All cases" />
@@ -515,21 +515,21 @@ export default function AdminGrievancesPage() {
                                 <button
                                     type="button"
                                     onClick={() => setQueueFilter('all')}
-                                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${queueFilter === 'all' ? 'bg-blue-500/20 border-blue-400/40 text-blue-200' : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'}`}
+                                    className={`rounded-md border px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${queueFilter === 'all' ? 'border-amber-200/45 bg-amber-200/10 text-amber-100' : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'}`}
                                 >
                                     All Cases
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setQueueFilter('appealed')}
-                                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${queueFilter === 'appealed' ? 'bg-orange-500/20 border-orange-400/40 text-orange-200' : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'}`}
+                                    className={`rounded-md border px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${queueFilter === 'appealed' ? 'border-amber-200/45 bg-amber-200/10 text-amber-100' : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'}`}
                                 >
                                     Appeals Queue
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setQueueFilter('needs-publish')}
-                                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${queueFilter === 'needs-publish' ? 'bg-amber-500/20 border-amber-400/40 text-amber-200' : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'}`}
+                                    className={`rounded-md border px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${queueFilter === 'needs-publish' ? 'border-amber-200/45 bg-amber-200/10 text-amber-100' : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'}`}
                                 >
                                     Needs Publish
                                 </button>
@@ -562,14 +562,14 @@ export default function AdminGrievancesPage() {
                                     </div>
 
                                     {studentIsAnonymous ? (
-                                        <div className="mb-5 rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">
+                                        <div className="mb-5 rounded-md border-l-2 border-amber-200/50 bg-slate-950/25 p-4 text-sm text-slate-300">
                                             <p className="font-semibold text-white mb-1">Anonymous submission</p>
                                             <p>
                                                 The student filed this case anonymously, so identity details are intentionally hidden in the editor.
                                             </p>
                                         </div>
                                     ) : (
-                                        <div className="mb-5 rounded-xl border border-white/10 bg-white/5 p-4">
+                                        <div className="mb-5 rounded-md border border-white/10 bg-slate-950/25 p-4">
                                             <p className="text-sm font-semibold text-white mb-3">Student Information</p>
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                                                 <div>
@@ -596,7 +596,7 @@ export default function AdminGrievancesPage() {
                                         </div>
                                     )}
 
-                                    <div className="mb-5 rounded-xl border border-white/10 bg-black/20 p-3.5">
+                                    <div className="mb-5 rounded-md border border-white/10 bg-slate-950/35 p-3.5">
                                         <div className="flex items-center justify-between gap-3 mb-2">
                                             <p className="text-sm font-semibold text-white">Grievance and Appeals Attachments</p>
                                             {commentsLoading ? <span className="text-xs text-slate-400">Loading thread...</span> : null}
@@ -611,11 +611,11 @@ export default function AdminGrievancesPage() {
                                                         key={item.id}
                                                         type="button"
                                                         onClick={() => setSelectedAttachmentUrl(item.url)}
-                                                        className={`w-full text-left rounded-lg border px-3 py-2 text-xs transition ${selectedAttachmentUrl === item.url ? 'border-blue-400/50 bg-blue-500/10 text-blue-200' : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'}`}
+                                                        className={`w-full rounded-md border px-3 py-2 text-left text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${selectedAttachmentUrl === item.url ? 'border-amber-200/50 bg-amber-200/10 text-amber-100' : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'}`}
                                                     >
                                                         <div className="flex items-center justify-between gap-2">
                                                             <span>{item.label}</span>
-                                                            <span className={`px-1.5 py-0.5 rounded border ${item.source === 'grievance' ? 'border-cyan-400/40 text-cyan-200 bg-cyan-500/10' : 'border-orange-400/40 text-orange-200 bg-orange-500/10'}`}>
+                                                            <span className="rounded-sm border border-white/10 bg-white/5 px-1.5 py-0.5 text-slate-300">
                                                                 {item.source === 'grievance' ? 'Grievance' : 'Appeal'}
                                                             </span>
                                                         </div>
@@ -640,7 +640,7 @@ export default function AdminGrievancesPage() {
                                                     href={selectedAttachmentUrl}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    className="mt-2 inline-flex items-center gap-1.5 text-xs text-blue-200 hover:text-blue-100"
+                                                    className="mt-2 inline-flex items-center gap-1.5 text-xs text-amber-100 hover:text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
                                                 >
                                                     Open attachment in new tab <ExternalLink size={12} />
                                                 </a>
@@ -654,7 +654,7 @@ export default function AdminGrievancesPage() {
                                             <select
                                                 value={status}
                                                 onChange={(event) => setStatus(event.target.value as TicketStatus)}
-                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/20 text-white px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                                                className="mt-1.5 w-full rounded-md border border-white/10 bg-slate-950/40 px-3 py-2.5 text-white outline-none focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/15"
                                             >
                                                 {STATUS_OPTIONS.map((option) => (
                                                     <option key={option} value={option} className="bg-slate-900">{option}</option>
@@ -666,7 +666,7 @@ export default function AdminGrievancesPage() {
                                             type="button"
                                             onClick={handleQuickAppeal}
                                             disabled={quickAppealSaving || status === 'Appealed'}
-                                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-orange-600/80 hover:bg-orange-500/80 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold px-4 py-2.5 transition"
+                                            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-md border border-amber-100/50 bg-amber-200 px-4 py-2.5 font-semibold text-slate-950 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 disabled:cursor-not-allowed disabled:opacity-60"
                                         >
                                             {quickAppealSaving ? <Loader2 size={16} className="animate-spin" /> : null}
                                             One-Click: Move To Appealed Queue
@@ -678,18 +678,18 @@ export default function AdminGrievancesPage() {
                                                 value={resolutionNotes}
                                                 onChange={(event) => setResolutionNotes(event.target.value)}
                                                 rows={6}
-                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/20 text-white px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/40 resize-none"
+                                                className="mt-1.5 w-full resize-none rounded-md border border-white/10 bg-slate-950/40 px-3 py-2.5 text-white outline-none focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/15"
                                                 placeholder="Write officer resolution notes..."
                                             />
                                         </label>
 
-                                        <div className="rounded-xl border border-white/10 bg-black/20 p-3.5">
+                                        <div className="rounded-md border border-white/10 bg-slate-950/35 p-3.5">
                                             <p className="text-sm text-slate-300 mb-2 flex items-center gap-1.5">
                                                 <Paperclip size={14} /> Optional Evidence Attachment
                                                 <span className="text-xs text-slate-500">(PNG, JPG, PDF, DOC — max 10 MB)</span>
                                             </p>
                                             {resolutionAttachment ? (
-                                                <div className="flex items-center gap-2 rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
+                                                <div className="flex items-center gap-2 rounded-md border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
                                                     <Paperclip size={13} />
                                                     <span className="flex-1 truncate">{resolutionAttachment.name}</span>
                                                     <button
@@ -702,7 +702,7 @@ export default function AdminGrievancesPage() {
                                                     </button>
                                                 </div>
                                             ) : (
-                                                <label className="flex items-center gap-2 cursor-pointer rounded-lg border border-dashed border-white/20 bg-white/5 hover:bg-white/10 px-3 py-2 text-sm text-slate-400 hover:text-slate-200 transition">
+                                                <label className="flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-white/20 bg-white/5 px-3 py-2 text-sm text-slate-400 transition hover:bg-white/10 hover:text-slate-200 focus-within:ring-2 focus-within:ring-amber-200">
                                                     <Paperclip size={14} />
                                                     <span>Click to attach a file</span>
                                                     <input
@@ -729,7 +729,7 @@ export default function AdminGrievancesPage() {
                                             <input
                                                 value={publishNote}
                                                 onChange={(event) => setPublishNote(event.target.value)}
-                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/20 text-white px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                                                className="mt-1.5 w-full rounded-md border border-white/10 bg-slate-950/40 px-3 py-2.5 text-white outline-none focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/15"
                                                 placeholder="Optional release note for this update"
                                             />
                                         </label>
@@ -748,7 +748,7 @@ export default function AdminGrievancesPage() {
                                             type="button"
                                             onClick={handleSave}
                                             disabled={saving}
-                                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold px-4 py-3 transition"
+                                            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-amber-100/50 bg-amber-200 px-4 py-3 font-semibold text-slate-950 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 disabled:cursor-not-allowed disabled:opacity-60"
                                         >
                                             {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                                             Save Controls to Sheet
@@ -761,7 +761,7 @@ export default function AdminGrievancesPage() {
                                         ) : null}
                                     </div>
 
-                                    <div className="mt-6 rounded-xl border border-amber-400/20 bg-amber-500/10 p-4 text-sm text-amber-100">
+                                    <div className="mt-6 rounded-md border border-amber-300/25 bg-amber-300/10 p-4 text-sm text-amber-100">
                                         <p className="font-semibold inline-flex items-center gap-2 mb-1">
                                             <ShieldAlert size={16} /> Audit-safe architecture
                                         </p>
@@ -775,7 +775,7 @@ export default function AdminGrievancesPage() {
                         </AdminInspector>
                     </div>
 
-                    <details open className="mt-6 border border-white/10 bg-white/[0.04] p-5 md:p-6 shadow-[0_12px_36px_rgba(0,0,0,0.2)]">
+                    <details open className="mt-6 rounded-md border border-white/10 bg-slate-900/40 p-4 md:p-5">
                         <summary className="cursor-pointer list-none text-lg font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200">Officer Activity Log</summary>
                         <div className="mt-4">
                         {activityEntries.length === 0 ? (
@@ -783,9 +783,9 @@ export default function AdminGrievancesPage() {
                         ) : (
                             <div className="space-y-2 max-h-72 overflow-auto pr-1">
                                 {activityEntries.map((entry) => (
-                                    <div key={entry.key} className="rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm">
+                                    <div key={entry.key} className="rounded-md border border-white/10 bg-slate-950/25 px-3 py-2.5 text-sm">
                                         <div className="flex flex-wrap items-center gap-2 text-slate-200">
-                                            <span className={`text-[11px] px-2 py-0.5 rounded-full border ${entry.kind === 'published' ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200' : 'bg-blue-500/15 border-blue-400/40 text-blue-200'}`}>
+                                            <span className={`rounded-sm border px-2 py-0.5 text-[11px] ${entry.kind === 'published' ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200' : 'border-amber-300/40 bg-amber-300/10 text-amber-100'}`}>
                                                 {entry.kind === 'published' ? 'Published' : 'Updated'}
                                             </span>
                                             <span className="font-medium">{entry.ticketId}</span>
@@ -801,7 +801,7 @@ export default function AdminGrievancesPage() {
                     </details>
 
                     {error ? (
-                        <div className="mt-6 rounded-xl border border-red-500/20 bg-red-500/10 text-red-200 px-4 py-3 text-sm">
+                        <div className="mt-6 rounded-md border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-200">
                             {error}
                         </div>
                     ) : null}

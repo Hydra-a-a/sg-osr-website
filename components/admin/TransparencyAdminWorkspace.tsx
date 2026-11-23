@@ -16,7 +16,7 @@ type Report = Metadata & { id: string; slug: string; version: number; status: st
 type Intake = { id: string; title: string; leaderName: string; leaderEmail: string; submittedLink: string; status: string; reviewNote: string; reportId: string | null; updatedAt: string; classroomSubmissionId: string | null };
 type Feedback = { id: string; report: { title: string }; submitterName: string; submitterEmail: string; category: string; message: string; status: 'OPEN' | 'IN_REVIEW' | 'RESOLVED'; response: string; createdAt: string };
 type Snapshot = { submissions: Intake[]; reports: Report[]; feedback: Feedback[] };
-const input = 'mt-1 min-h-11 w-full border border-white/20 bg-[#101d31] px-3 py-2 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 disabled:opacity-70';
+const input = 'mt-1 min-h-11 w-full rounded-md border border-white/15 bg-slate-950/40 px-3 py-2 text-sm text-white outline-none focus:border-amber-200/60 focus-visible:ring-2 focus-visible:ring-amber-200/20 disabled:opacity-70';
 const blankLine = (): Line => ({ projectTitle: '', projectCode: '', category: '', publicNote: '', allocated: '0.00', spent: '0.00' });
 function editReport(report: Report): Report { return { ...report, periodStart: report.periodStart.slice(0, 10), periodEnd: report.periodEnd.slice(0, 10), asOfDate: report.asOfDate.slice(0, 10), lines: report.lines.map(line => ({ ...line })) }; }
 async function request(url: string, options?: RequestInit) {
@@ -74,7 +74,7 @@ export default function TransparencyAdminWorkspace({ officerEmail }: { officerEm
     const currentReports = data?.reports.filter(row => ['PUBLISHED', 'WITHDRAWN'].includes(row.status)) || [];
     const validAmounts = report?.lines.every(line => budgetLineSchema.safeParse(line).success);
     const totals = report && validAmounts ? budgetTotals(report.lines) : null;
-    return <AdminPageShell title="SSC transparency" actions={<a href="/transparency" className="min-h-11 border border-white/20 px-4 py-2.5 text-sm">Open public portal</a>}>
+    return <AdminPageShell title="SSC transparency" actions={<a href="/transparency" className="inline-flex min-h-10 items-center rounded-md border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200">Open public portal</a>}>
         <div className="mt-6 space-y-4">
             {error ? <AdminNotice tone="danger" role="alert">Unable to load transparency records. <button className="underline" onClick={() => void mutate()}>Retry</button></AdminNotice> : null}
             {message ? <p role="status" className="text-sm text-emerald-200">{message}</p> : null}

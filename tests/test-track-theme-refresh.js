@@ -16,9 +16,9 @@ const files = [
 
 const source = files.map((file) => fs.readFileSync(file, 'utf8')).join('\n');
 
-assert.match(source, /bg-surface-elevated/, 'Expected track theme refresh to use elevated surface tokens.');
-assert.match(source, /bg-surface-base|from-\[var\(--surface-base\)\]/, 'Expected track page to use the shared light surface base.');
-assert.match(source, /text-strong/, 'Expected stronger typography tokens in the refreshed track UI.');
-assert.match(source, /border-soft/, 'Expected softened shared border tokens in the refreshed track UI.');
+assert.match(source, /bg-\[linear-gradient\(145deg,rgba\(12,22,36/, 'Expected track theme refresh to use the shared dark service surface.');
+assert.match(source, /bg-\[linear-gradient\(145deg,#102845/, 'Expected track page to use the shared dark service background.');
+assert.match(source, /text-white|text-slate-100/, 'Expected readable light typography in the dark track UI.');
+assert.match(source, /border-white\/10/, 'Expected softened shared borders in the refreshed track UI.');
 
-console.log('Track theme refresh uses shared surface and typography tokens.');
+console.log('Track theme refresh uses the shared dark service surface and typography.');

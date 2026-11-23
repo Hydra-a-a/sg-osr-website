@@ -361,12 +361,11 @@ export default function AdminRoutesPage() {
                 .admin-routes-error,
                 .admin-routes-kicker {
                     border: 1px solid rgba(255, 255, 255, 0.08);
-                    background: rgba(255, 255, 255, 0.04);
-                    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+                    background: rgba(15, 23, 42, 0.34);
                 }
                 .admin-routes-kicker {
                     display: inline-flex;
-                    border-radius: 999px;
+                    border-radius: 0.375rem;
                     padding: 0.45rem 0.9rem;
                     color: #bbf7d0;
                     background: rgba(34, 197, 94, 0.12);
@@ -378,7 +377,7 @@ export default function AdminRoutesPage() {
                     display: flex;
                     align-items: center;
                     gap: 0.65rem;
-                    border-radius: 0.5rem;
+                    border-radius: 0.375rem;
                     padding: 0.85rem 0.95rem;
                     color: #cbd5e1;
                 }
@@ -401,19 +400,24 @@ export default function AdminRoutesPage() {
                     border-radius: 0.375rem;
                     padding: 0.85rem 1rem;
                     font-weight: 600;
-                    transition: transform 0.2s ease, background 0.2s ease;
+                    transition: background 0.18s ease, border-color 0.18s ease;
                 }
-                .admin-routes-refresh:hover,
-                .admin-routes-approve:hover,
-                .admin-routes-reject:hover {
-                    transform: translateY(-1px);
+                .admin-routes-refresh:focus-visible,
+                .admin-routes-approve:focus-visible,
+                .admin-routes-neutral:focus-visible,
+                .admin-routes-reject:focus-visible,
+                .admin-routes-row:focus-visible,
+                .admin-routes-filter:focus-visible {
+                    outline: 2px solid #fde68a;
+                    outline-offset: 2px;
                 }
                 .admin-routes-refresh {
                     color: #fff;
                 }
                 .admin-routes-row {
                     width: 100%;
-                    border-radius: 0.5rem;
+                    border-left: 2px solid transparent;
+                    border-radius: 0.375rem;
                     padding: 0.95rem;
                     text-align: left;
                 }
@@ -436,7 +440,7 @@ export default function AdminRoutesPage() {
                     background: rgba(251, 191, 36, 0.08);
                 }
                 .admin-routes-badge {
-                    border-radius: 999px;
+                    border-radius: 0.25rem;
                     padding: 0.28rem 0.6rem;
                     font-size: 0.7rem;
                     font-weight: 700;
@@ -459,7 +463,7 @@ export default function AdminRoutesPage() {
                 .admin-routes-metric,
                 .admin-routes-step,
                 .admin-routes-note-card {
-                    border-radius: 0.5rem;
+                    border-radius: 0.375rem;
                     padding: 0.9rem 1rem;
                 }
                 .admin-routes-step {
@@ -472,7 +476,7 @@ export default function AdminRoutesPage() {
                     display: flex;
                     gap: 0.75rem;
                     align-items: flex-start;
-                    border-radius: 0.5rem;
+                    border-radius: 0.375rem;
                     padding: 0.95rem 1rem;
                     border: 1px solid rgba(255, 255, 255, 0.08);
                 }
@@ -493,7 +497,7 @@ export default function AdminRoutesPage() {
                     height: 34px;
                     display: grid;
                     place-items: center;
-                    border-radius: 999px;
+                    border-radius: 0.25rem;
                     background: rgba(250, 204, 21, 0.14);
                     color: #fde68a;
                     font-size: 0.8rem;
@@ -521,7 +525,7 @@ export default function AdminRoutesPage() {
                 }
                 .admin-routes-textarea textarea {
                     min-height: 130px;
-                    border-radius: 0.5rem;
+                    border-radius: 0.375rem;
                     padding: 0.95rem 1rem;
                     border: 1px solid rgba(255, 255, 255, 0.08);
                     background: rgba(8, 15, 28, 0.5);
@@ -533,9 +537,9 @@ export default function AdminRoutesPage() {
                     color: #bbf7d0;
                 }
                 .admin-routes-neutral {
-                    background: rgba(59, 130, 246, 0.14);
-                    border: 1px solid rgba(96, 165, 250, 0.22);
-                    color: #dbeafe;
+                    background: rgba(255, 255, 255, 0.05);
+                    border: 1px solid rgba(255, 255, 255, 0.14);
+                    color: #e2e8f0;
                 }
                 .admin-routes-reject {
                     background: rgba(239, 68, 68, 0.14);
@@ -546,7 +550,7 @@ export default function AdminRoutesPage() {
                 .admin-routes-empty,
                 .admin-routes-error {
                     margin-top: 1rem;
-                    border-radius: 0.5rem;
+                    border-radius: 0.375rem;
                     padding: 1rem;
                     display: flex;
                     align-items: center;

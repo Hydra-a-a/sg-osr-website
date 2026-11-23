@@ -2,11 +2,9 @@
 
 import { useCallback, useEffect, useState, Suspense } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
-    ArrowLeft,
     Loader2,
     Search,
     Send,
@@ -50,7 +48,7 @@ const STEPS: TrackStep[] = [
         activeFor: ['In Progress', 'Resolved', 'Closed', 'Appealed'],
     },
     {
-        label: 'Resolved or waiting for closure',
+        label: 'Resolved or awaiting decision',
         description: 'Resolution issued or awaiting closure.',
         activeFor: ['Resolved', 'Closed', 'Appealed'],
     },
@@ -312,80 +310,102 @@ function FollowUpThread({ ticketId, detailsRedacted }: { ticketId: string; detai
     }
 
     return (
-        <div className="space-y-5">
-            <div className="rounded-xl border border-white/10 bg-white/[0.05] p-4">
-                <div className="flex items-center gap-2">
-                    <p className="text-sm font-semibold text-white">Discussion</p>
-                </div>
+        <div className="divide-y divide-white/10">
+            <section className="p-5" aria-labelledby="ticket-discussion-title">
+                <h4 id="ticket-discussion-title" className="text-sm font-semibold text-white">Discussion</h4>
 
-                <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-black/10">
+                <div className="mt-3 divide-y divide-white/10 border-y border-white/10">
                     {loading ? (
-                        <div className="flex items-center gap-2 text-sm text-slate-400">
+                        <div className="flex items-center gap-2 py-3 text-sm text-slate-400">
                             <Loader2 className="animate-spin" size={14} />
                             Loading discussion…
                         </div>
                     ) : comments.length === 0 ? (
-                        <p className="text-sm italic text-slate-400">No comments or appeals yet.</p>
+                        <p className="py-3 text-sm italic text-slate-400">No comments or appeals yet.</p>
                     ) : (
-                        comments.map((comment, index) => (
-                            <div key={comment.commentId || index} className="border-b border-white/10 p-4 last:border-b-0">
-                                <div className="flex flex-wrap items-center justify-between gap-3">
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-sm font-semibold text-white">{comment.author}</span>
-                                        {comment.authorRole === 'OFFICER' ? (
-                                            <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-emerald-300">Official</span>
-                                        ) : null}
-                                        {comment.isAppeal ? (
-                                            <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-amber-200">Appeal</span>
+                        comments.map((comment, index) => {
+                            const isStatusUpdate = /^\[Official Status Update\]/i.test(comment.message);
+
+                            if (isStatusUpdate) {
+                                return (
+                                    <div key={comment.commentId || index} className="py-2.5 text-xs leading-relaxed text-slate-400">
+                                        <div className="flex flex-wrap items-center justify-between gap-2">
+                                            <span className="font-semibold uppercase tracking-[0.1em] text-slate-300">Official status update</span>
+                                            <span>{formatSubmittedDate(comment.timestamp)}</span>
+                                        </div>
+                                        <p className="mt-1 whitespace-pre-wrap">{comment.message}</p>
+                                        {comment.attachmentUrl ? (
+                                            <a
+                                                href={comment.attachmentUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="mt-1.5 inline-flex text-xs font-medium text-sky-200 hover:underline focus:outline-none focus:ring-2 focus:ring-sky-300/40"
+                                            >
+                                                View follow-up document
+                                            </a>
                                         ) : null}
                                     </div>
-                                    <span className="text-xs text-slate-400">{formatSubmittedDate(comment.timestamp)}</span>
+                                );
+                            }
+
+                            return (
+                                <div key={comment.commentId || index} className="py-3">
+                                    <div className="flex flex-wrap items-center justify-between gap-3">
+                                        <div className="flex items-center gap-2">
+                                            <span className="text-sm font-semibold text-white">{comment.author}</span>
+                                            {comment.authorRole === 'OFFICER' ? (
+                                                <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-emerald-300">Official</span>
+                                            ) : null}
+                                            {comment.isAppeal ? (
+                                                <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-amber-200">Appeal</span>
+                                            ) : null}
+                                        </div>
+                                        <span className="text-xs text-slate-400">{formatSubmittedDate(comment.timestamp)}</span>
+                                    </div>
+                                    <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">{comment.message}</p>
+                                    {comment.attachmentUrl ? (
+                                        <a
+                                            href={comment.attachmentUrl}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="mt-2 inline-flex text-xs font-medium text-sky-200 hover:underline focus:outline-none focus:ring-2 focus:ring-sky-300/40"
+                                        >
+                                            View follow-up document
+                                        </a>
+                                    ) : null}
                                 </div>
-                                <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">{comment.message}</p>
-                                {comment.attachmentUrl ? (
-                                    <a
-                                        href={comment.attachmentUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="mt-3 inline-flex text-xs font-medium text-sky-200 hover:underline"
-                                    >
-                                        View follow-up document
-                                    </a>
-                                ) : null}
-                            </div>
-                        ))
+                            );
+                        })
                     )}
                 </div>
-            </div>
+            </section>
 
-            <form onSubmit={handleSubmit} className="rounded-xl border border-white/10 bg-white/[0.05] p-4">
-                <div className="mb-4">
-                    <p className="text-sm font-semibold text-white">Follow-up or formal appeal</p>
-                </div>
+            <form onSubmit={handleSubmit} className="p-5">
+                {error ? <p className="mb-3 text-xs text-red-300">{error}</p> : null}
 
-                {error ? <p className="mb-3 text-xs text-red-600">{error}</p> : null}
-
+                <label htmlFor="track-follow-up-message" className="sr-only">Follow-up or formal appeal</label>
                 <textarea
+                    id="track-follow-up-message"
                     value={message}
                     onChange={(event) => setMessage(event.target.value)}
-                    placeholder="Write a follow-up or appeal message."
-                    className="min-h-[120px] w-full rounded-2xl border border-white/10 bg-black/20 p-3 text-sm text-white outline-none transition-all placeholder:text-slate-500 focus:border-amber-300/50 focus:ring-2 focus:ring-amber-300/20"
+                    placeholder="Write a follow-up or appeal message..."
+                    rows={3}
+                    className="w-full resize-y rounded-lg border border-white/10 bg-black/20 p-3 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-amber-300/50 focus:ring-2 focus:ring-amber-300/20"
                     disabled={posting}
                 />
 
-                <label className="mt-4 flex items-center gap-3 text-sm text-slate-200">
+                <label className="mt-3 flex items-center gap-3 text-sm text-slate-200">
                     <input
                         type="checkbox"
                         checked={isAppeal}
                         onChange={(event) => setIsAppeal(event.target.checked)}
-                        className="h-4 w-4"
+                        className="h-4 w-4 rounded border-slate-700 bg-slate-950 text-amber-400 accent-amber-400 focus:ring-amber-400/30"
                         disabled={posting}
                     />
                     Submit this reply as a formal appeal
                 </label>
 
-                <div className="mt-4 rounded-xl border border-white/10 bg-black/10 p-4">
-                    <p className="text-sm font-semibold text-white">Attachment (optional)</p>
+                <div className="mt-3 flex flex-col gap-3 border-t border-white/10 pt-3 sm:flex-row sm:items-center sm:justify-between">
                     <input
                         id="track-follow-up-attachment"
                         type="file"
@@ -394,24 +414,25 @@ function FollowUpThread({ ticketId, detailsRedacted }: { ticketId: string; detai
                         onChange={(event) => handleAttachmentChange(event.target.files?.[0] || null)}
                         className="sr-only"
                     />
-                    <label
-                        htmlFor="track-follow-up-attachment"
-                        className="mt-3 flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-white/[0.04] px-4 text-sm text-slate-200"
-                    >
-                        <UploadCloud size={15} />
-                        <span>{attachment ? 'Replace selected file' : 'Attach supporting document'}</span>
-                    </label>
+                    <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+                        <label
+                            htmlFor="track-follow-up-attachment"
+                            className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                        >
+                            <UploadCloud size={15} />
+                            <span>{attachment ? 'Replace file' : 'Attach file'}</span>
+                        </label>
+                        <div className="min-w-0">
+                            <p className="text-xs text-slate-400">PNG, JPG, PDF, DOC/DOCX, max 10MB</p>
+                            {attachmentError ? <p className="mt-1 text-xs text-red-300">{attachmentError}</p> : null}
+                            {attachment && !attachmentError ? <p className="mt-1 truncate text-xs text-emerald-200">Selected: {attachment.name}</p> : null}
+                        </div>
+                    </div>
 
-                    <p className="mt-2 text-[11px] text-slate-400">Allowed: PNG, JPG, PDF, DOC, DOCX. Maximum 10MB.</p>
-                    {attachmentError ? <p className="mt-1 text-[11px] text-red-600">{attachmentError}</p> : null}
-                    {attachment && !attachmentError ? <p className="mt-1 text-[11px] text-green-700">Selected: {attachment.name}</p> : null}
-                </div>
-
-                <div className="mt-4 flex justify-end">
                     <button
                         type="submit"
                         disabled={posting || !message.trim()}
-                        className="btn-primary px-5 py-2 text-sm"
+                        className="btn-primary h-9 shrink-0 px-3.5 text-sm"
                     >
                         <span className="inline-flex items-center gap-2">
                             {posting ? <Loader2 className="animate-spin" size={14} /> : <Send size={14} />}
@@ -541,103 +562,133 @@ function TrackContent() {
     const redactedView = Boolean(ticket && ticket.detailsRedacted);
 
     return (
-        <div className="container-main max-w-6xl pb-24">
-            <div className="mb-8">
-                <Link href="/services" className="group inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white">
-                    <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
-                    Back to Services
-                </Link>
-            </div>
-
-            <div className="sticky top-20 z-10 mb-6">
-                <TrackEntryRail
-                    compact={Boolean(ticket || error)}
-                    loading={loading}
-                    ticketId={ticketId}
-                    history={history}
-                    authStatus={authStatus}
-                    activeStatus={ticket?.status}
-                    onTicketIdChange={setTicketId}
-                    onSubmit={() => handleSearch(ticketId)}
-                    onSelectHistory={(value) => handleSearch(value, getStoredAccessToken(value))}
-                    formatShortDate={formatShortSubmittedDate}
-                />
-            </div>
-
-            <AnimatePresence mode="wait">
-                {error && !loading ? (
-                    <motion.section
-                        key="no-result"
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        className="rounded-2xl border border-red-400/20 bg-[linear-gradient(180deg,rgba(127,29,29,0.22),rgba(12,22,36,0.72))] p-6 shadow-[0_18px_42px_-34px_rgba(127,29,29,0.45)]"
-                    >
-                        <div className="flex gap-4">
-                            <XCircle className="mt-0.5 shrink-0 text-red-500" size={20} />
-                            <div>
-                                <h3 className="text-lg font-semibold tracking-tight text-white">
-                                    {errorKind === 'offline' || errorKind === 'service' || errorKind === 'timeout' ? 'We could not reach the ticket service' : 'We couldn&apos;t find that ticket'}
-                                </h3>
-                                <p className="mt-2 text-sm text-red-100/90">{error}</p>
-                                {errorKind === 'offline' || errorKind === 'service' || errorKind === 'timeout' ? (
-                                    <p className="mt-4 border-t border-red-300/20 pt-4 text-sm text-red-100/75">
-                                        Reconnect or try again shortly. Your ticket ID was not treated as invalid.
-                                    </p>
-                                ) : null}
-                                <p className="mt-4 border-t border-red-300/20 pt-4 text-sm text-red-100/75">
-                                    Double-check the exact ID from your confirmation email. Newly submitted tickets may take a few moments to appear, and protected tickets may also require the access token that came with the confirmation link.
-                                </p>
-                            </div>
+        <div className="relative z-10">
+            <section className="border-b border-white/10 pb-4 pt-6">
+                <div className="container-main max-w-6xl">
+                    <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                        <div>
+                            <h1 className="text-[28px] font-bold leading-tight tracking-tight text-white md:text-[32px]">Track a grievance</h1>
+                            <p className="mt-1 text-sm text-slate-200">View case status, details, and follow-up options.</p>
                         </div>
-                    </motion.section>
-                ) : null}
 
-                {ticket && !loading ? (
-                    <motion.div
-                        key={`ticket-${ticket.ticketId}`}
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        className="grid gap-6 xl:grid-cols-[minmax(0,1.25fr)_minmax(360px,0.9fr)]"
-                    >
-                        <div className="space-y-6">
-                            <TrackCaseSummary
-                                ticketId={ticket.ticketId}
-                                title={ticket.detailsRedacted ? 'Ticket status' : (ticket.subject || `${ticket.category} grievance`)}
-                                status={ticket.status}
-                                submittedAtShort={formatShortSubmittedDate(ticket.submittedAt)}
-                                latestOfficialUpdate={getLatestOfficialUpdate(ticket)}
-                                isOwnerView={ownerView}
-                                category={ticket.detailsRedacted ? '' : ticket.category}
-                            />
-
-                            {redactedView ? (
-                                <TrackRedactedShell
-                                    ticketId={ticket.ticketId}
-                                    status={ticket.status}
-                                    submittedAtLabel={formatSubmittedDate(ticket.submittedAt)}
+                        <form
+                            onSubmit={(event) => {
+                                event.preventDefault();
+                                handleSearch(ticketId);
+                            }}
+                            className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row"
+                        >
+                            <label className="sr-only" htmlFor="grievance-ticket-id">Ticket ID</label>
+                            <div className="flex h-10 min-w-0 items-center gap-2 rounded-lg border border-white/10 bg-black/20 px-3 transition-colors focus-within:border-amber-300/50 focus-within:ring-2 focus-within:ring-amber-300/20 sm:w-80">
+                                <Search className="shrink-0 text-slate-400" size={16} />
+                                <input
+                                    id="grievance-ticket-id"
+                                    type="text"
+                                    value={ticketId}
+                                    onChange={(event) => setTicketId(event.target.value)}
+                                    placeholder="Enter Ticket ID (e.g. TKT-2026-...)"
+                                    className="min-w-0 flex-1 bg-transparent font-mono text-sm uppercase tracking-wider text-white outline-none placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-500"
+                                    disabled={loading}
+                                    autoComplete="off"
+                                    spellCheck={false}
                                 />
-                            ) : (
-                                <>
-                                    <TrackProgressPanel
-                                        status={ticket.status}
-                                        steps={STEPS}
-                                        resolutionNotes={ticket.resolutionNotes}
-                                    />
-                                    <TrackCaseDetails ticket={ticket} />
-                                </>
-                            )}
-                        </div>
+                            </div>
+                            <button
+                                type="submit"
+                                disabled={loading || !ticketId.trim()}
+                                className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-amber-400 px-3.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300/60 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                {loading ? <Loader2 className="animate-spin" size={16} /> : <Search size={16} />}
+                                {loading ? 'Searching…' : 'Open ticket'}
+                            </button>
+                        </form>
+                    </header>
+                </div>
+            </section>
 
-                        <div className="space-y-6">
-                            <TrackActionWorkspace actionAllowed={ownerView}>
-                                <FollowUpThread ticketId={ticket.ticketId} detailsRedacted={ticket.detailsRedacted} />
-                            </TrackActionWorkspace>
+            <section className="pb-24 pt-5">
+                <div className="container-main max-w-6xl">
+                    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                        <TrackEntryRail
+                            history={history}
+                            authStatus={authStatus}
+                            activeTicketId={ticket?.ticketId}
+                            onSelectHistory={(value) => handleSearch(value, getStoredAccessToken(value))}
+                            formatShortDate={formatShortSubmittedDate}
+                        />
+
+                        <div className="min-w-0">
+                            <AnimatePresence mode="wait">
+                                {error && !loading ? (
+                                    <motion.section
+                                        key="no-result"
+                                        initial={{ opacity: 0, y: 10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0, y: -6 }}
+                                        className="rounded-xl border border-red-400/20 bg-[linear-gradient(180deg,rgba(127,29,29,0.22),rgba(12,22,36,0.72))] p-5 shadow-[0_18px_42px_-34px_rgba(127,29,29,0.45)]"
+                                    >
+                                        <div className="flex gap-4">
+                                            <XCircle className="mt-0.5 shrink-0 text-red-400" size={20} />
+                                            <div>
+                                                <h2 className="text-lg font-semibold tracking-tight text-white">
+                                                    {errorKind === 'offline' || errorKind === 'service' || errorKind === 'timeout' ? 'We could not reach the ticket service' : 'We couldn&apos;t find that ticket'}
+                                                </h2>
+                                                <p className="mt-2 text-sm text-red-100/90">{error}</p>
+                                                {errorKind === 'offline' || errorKind === 'service' || errorKind === 'timeout' ? (
+                                                    <p className="mt-4 border-t border-red-300/20 pt-4 text-sm text-red-100/75">
+                                                        Reconnect or try again shortly. Your ticket ID was not treated as invalid.
+                                                    </p>
+                                                ) : null}
+                                                <p className="mt-4 border-t border-red-300/20 pt-4 text-sm text-red-100/75">
+                                                    Double-check the exact ID from your confirmation email. Newly submitted tickets may take a few moments to appear, and protected tickets may also require the access token that came with the confirmation link.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </motion.section>
+                                ) : null}
+
+                                {ticket && !loading ? (
+                                    <motion.div
+                                        key={`ticket-${ticket.ticketId}`}
+                                        initial={{ opacity: 0, y: 14 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0, y: -8 }}
+                                        className="space-y-5"
+                                    >
+                                        <section className="rounded-xl border border-white/10 bg-[linear-gradient(145deg,rgba(12,22,36,0.72),rgba(11,20,34,0.56))] p-5 shadow-[0_20px_50px_rgba(4,10,22,0.2)] md:p-6">
+                                            <TrackCaseSummary
+                                                ticketId={ticket.ticketId}
+                                                title={ticket.detailsRedacted ? 'Ticket status' : (ticket.subject || `${ticket.category} grievance`)}
+                                                status={ticket.status}
+                                                latestOfficialUpdate={getLatestOfficialUpdate(ticket)}
+                                                isOwnerView={ownerView}
+                                                category={ticket.detailsRedacted ? '' : ticket.category}
+                                            />
+
+                                            {redactedView ? (
+                                                <TrackRedactedShell
+                                                    ticketId={ticket.ticketId}
+                                                    status={ticket.status}
+                                                    submittedAtLabel={formatSubmittedDate(ticket.submittedAt)}
+                                                />
+                                            ) : (
+                                                <>
+                                                    <TrackProgressPanel status={ticket.status} steps={STEPS} />
+                                                    <TrackCaseDetails ticket={ticket} submittedAtLabel={formatSubmittedDate(ticket.submittedAt)} />
+                                                </>
+                                            )}
+                                        </section>
+
+                                        <TrackActionWorkspace actionAllowed={ownerView}>
+                                            <FollowUpThread ticketId={ticket.ticketId} detailsRedacted={ticket.detailsRedacted} />
+                                        </TrackActionWorkspace>
+                                    </motion.div>
+                                ) : null}
+                            </AnimatePresence>
                         </div>
-                    </motion.div>
-                ) : null}
-            </AnimatePresence>
+                    </div>
+                </div>
+            </section>
         </div>
     );
 }
@@ -645,21 +696,8 @@ function TrackContent() {
 export default function TrackPage() {
     return (
         <div className="min-h-screen bg-[linear-gradient(145deg,#102845_0%,#173b60_52%,#1f5577_100%)]">
-            <section className="relative overflow-hidden bg-transparent text-slate-100">
+            <div className="relative isolate overflow-hidden text-slate-100">
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_8%_12%,rgba(247,217,150,0.24),transparent_52%),radial-gradient(120%_120%_at_92%_10%,rgba(125,211,252,0.22),transparent_58%)]" />
-                <div className="container-main relative py-6 lg:py-8">
-                    <div>
-                        <h1 className="page-header-title mb-3 font-bold text-white">
-                            Track a grievance
-                        </h1>
-                        <p className="max-w-2xl text-base leading-relaxed text-slate-200">
-                            View case status, details, and follow-up options.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            <section className="section-tight bg-transparent">
                 <Suspense
                     fallback={
                         <div className="container-main flex max-w-6xl justify-center py-16">
@@ -669,7 +707,7 @@ export default function TrackPage() {
                 >
                     <TrackContent />
                 </Suspense>
-            </section>
+            </div>
         </div>
     );
 }

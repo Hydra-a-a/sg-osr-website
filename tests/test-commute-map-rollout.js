@@ -23,6 +23,7 @@ assert(commuteSchema.includes('destinationCoordinate'), 'Commute schema should e
 assert(commuteSchema.includes('waypoints'), 'Commute schema should expose waypoint markers for curated routes.');
 
 assert(providerSource.includes('COMMUTE_GEOCODER_ENDPOINT'), 'Commute provider should support an environment-driven geocoder endpoint.');
+assert(providerSource.includes("COMMUTE_GEOCODING_ENABLED === 'true'"), 'External geocoding should remain opt-in.');
 assert(providerSource.includes('resolveRouteMapData'), 'Commute provider should resolve map data for route responses.');
 assert(providerSource.includes('route_geometry_json') || providerSource.includes('Route_Geometry_Json') || providerSource.includes('routeGeometry'), 'Commute provider should account for coordinate-ready curated route geometry.');
 assert(providerSource.includes('origin_lat') || providerSource.includes('Origin_Lat') || providerSource.includes('originCoordinate'), 'Commute provider should account for curated origin coordinates.');
@@ -42,6 +43,7 @@ assert(
 );
 
 assert(envExampleSource.includes('COMMUTE_GEOCODER_ENDPOINT='), '.env.example should document the commute geocoder endpoint.');
+assert(envExampleSource.includes('COMMUTE_GEOCODING_ENABLED="false"'), '.env.example should keep commute geocoding disabled by default.');
 assert(envExampleSource.includes('NEXT_PUBLIC_COMMUTE_MAP_STYLE_URL='), '.env.example should document the public commute map style URL.');
 assert(packageJsonSource.includes('maplibre-gl'), 'Package manifest should include maplibre-gl for the commute map shell.');
 

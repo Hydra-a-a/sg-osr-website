@@ -163,7 +163,7 @@ function OverlayHeader({
             <button
                 type="button"
                 onClick={onClose}
-                className="grid size-10 shrink-0 place-items-center border border-white/10 text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+                className="grid size-10 shrink-0 place-items-center rounded-md border border-white/10 text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
                 aria-label={closeLabel}
             >
                 <X size={17} aria-hidden="true" />
@@ -226,11 +226,11 @@ export function AdminDrawer({
                 aria-labelledby={titleId}
                 aria-describedby={description ? descriptionId : undefined}
                 tabIndex={-1}
-                className={`flex h-full w-full flex-col border-white/10 bg-[#0d192b] shadow-2xl outline-none ${drawerWidths[size]} ${side === 'right' ? 'ml-auto border-l' : 'mr-auto border-r'} ${className}`}
+                className={`flex h-full w-full flex-col border-white/10 bg-[#111b2a] shadow-[0_18px_40px_rgba(0,0,0,0.34)] outline-none ${drawerWidths[size]} ${side === 'right' ? 'ml-auto border-l' : 'mr-auto border-r'} ${className}`}
             >
                 <OverlayHeader title={title} eyebrow={eyebrow} description={description} titleId={titleId} descriptionId={descriptionId} onClose={onClose} closeLabel={closeLabel} />
                 <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
-                {footer ? <div className="shrink-0 border-t border-white/10 bg-black/10 px-5 py-4 sm:px-6">{footer}</div> : null}
+                {footer ? <div className="shrink-0 border-t border-white/10 bg-slate-950/25 px-5 py-4 sm:px-6">{footer}</div> : null}
             </section>
         </div>,
         document.body,
@@ -289,11 +289,11 @@ export function AdminModal({
                 aria-labelledby={titleId}
                 aria-describedby={description ? descriptionId : undefined}
                 tabIndex={-1}
-                className={`flex max-h-[92dvh] w-full flex-col border border-white/10 bg-[#0d192b] shadow-2xl outline-none ${modalWidths[size]} ${className}`}
+                className={`flex max-h-[92dvh] w-full flex-col rounded-t-md border border-white/10 bg-[#111b2a] shadow-[0_18px_40px_rgba(0,0,0,0.34)] outline-none sm:rounded-md ${modalWidths[size]} ${className}`}
             >
                 <OverlayHeader title={title} eyebrow={eyebrow} description={description} titleId={titleId} descriptionId={descriptionId} onClose={onClose} closeLabel={closeLabel} />
                 <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
-                {footer ? <div className="shrink-0 border-t border-white/10 bg-black/10 px-5 py-4 sm:px-6">{footer}</div> : null}
+                {footer ? <div className="shrink-0 border-t border-white/10 bg-slate-950/25 px-5 py-4 sm:px-6">{footer}</div> : null}
             </section>
         </div>,
         document.body,

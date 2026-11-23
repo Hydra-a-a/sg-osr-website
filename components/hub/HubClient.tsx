@@ -4,6 +4,7 @@
 import dynamic from 'next/dynamic';
 import { useState, useCallback, useMemo, useSyncExternalStore } from 'react';
 import {
+    ArrowDown,
     ArrowRight,
     BookOpen,
     Bus,
@@ -39,11 +40,10 @@ export type HubGuide = {
 type DashboardAction = {
     id: string;
     title: string;
-    summary: string;
     icon: typeof BookOpen;
     accentClassName: string;
     onClick: () => void;
-    badge: string;
+    destination: 'section' | 'route';
     isLocked?: boolean;
 };
 
@@ -166,6 +166,10 @@ function subscribeNoop(): () => void {
     return () => {};
 }
 
+function displayGuideTitle(title: string): string {
+    return title === 'RTU STUDENT GOVERNMENT CODE' ? 'RTU Student Government Code' : title;
+}
+
 export default function HubClient({ initialGuides = [] }: { initialGuides?: HubGuide[] }) {
     const { data: session } = useSession();
     const portalMode = useSyncExternalStore(subscribeNoop, getPortalModeCookie, () => '');
@@ -173,12 +177,12 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [lockedFeatureNotice, setLockedFeatureNotice] = useState<LockedFeatureNotice | null>(null);
     const [selectedGuideId, setSelectedGuideId] = useState('');
+    const [guidePreviewOpen, setGuidePreviewOpen] = useState(false);
     const [guideSearch, setGuideSearch] = useState('');
     const [guideCategory, setGuideCategory] = useState('');
     const guidesResponse = { data: initialGuides };
     const guidesError = null;
     const guidesLoading = false;
-    const [guidePreviewOpen, setGuidePreviewOpen] = useState(false);
 
     const guides = useMemo(() => {
         const allGuides = guidesResponse?.data || [];
@@ -255,47 +259,42 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
         {
             id: 'guides',
             title: 'Open guides',
-            summary: 'Access the document list and preview area.',
             icon: BookOpen,
             accentClassName: 'hub-accent-gold',
             onClick: () => scrollToSection('student-guides'),
-            badge: `${guides.length} guides`,
+            destination: 'section',
         },
         {
             id: 'calendar',
             title: 'View calendar',
-            summary: 'Review the academic calendar and open the full view.',
             icon: Calendar,
             accentClassName: 'hub-accent-sky',
             onClick: () => scrollToSection('academic-calendar'),
-            badge: 'SY 2026-2027',
+            destination: 'section',
         },
         {
             id: 'maps',
             title: 'Plan your commute',
-            summary: 'Find the best transit routes and fare estimates.',
             icon: MapPin,
             accentClassName: 'hub-accent-slate',
             onClick: () => {
                 window.location.href = '/hub/commute';
             },
-            badge: 'New',
+            destination: 'route',
         },
         {
             id: 'lost-found',
             title: 'Lost and found',
-            summary: 'Check the CSO bulletin and student reports awaiting review.',
             icon: Search,
             accentClassName: 'hub-accent-gold',
             onClick: () => {
                 window.location.href = '/hub/lost-found';
             },
-            badge: '',
+            destination: 'route',
         },
         {
             id: 'campus-wayfinding',
             title: 'Campus wayfinding',
-            summary: 'Temporary office relocations make a live campus map unreliable right now.',
             icon: MapPin,
             accentClassName: 'hub-accent-slate',
             onClick: () => openLockedFeatureNotice({
@@ -304,18 +303,18 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                 detail: 'Ongoing renovation and construction work has relocated multiple offices into temporary spaces. To avoid publishing directions that could quickly become wrong, this hub feature is staying locked until the campus layout stabilizes.',
             }),
             isLocked: true,
-            badge: 'Temporarily locked',
+            destination: 'route',
 
         },
-    ]), [guides.length, openLockedFeatureNotice, scrollToSection]);
+    ]), [openLockedFeatureNotice, scrollToSection]);
 
     return (
 
         <div className="hub-shell relative overflow-hidden">
             <div className="hub-noise" aria-hidden="true" />
-            <section className="relative z-10 pt-20 pb-8 md:pt-28 md:pb-10">
+            <section className="relative z-10 py-8 md:py-8">
                 <div className="container-main mx-auto w-full max-w-7xl">
-                    <div className="hub-masthead p-6 md:p-8">
+                    <div className="hub-masthead p-5 md:p-6">
                         <Image
                             src="/images/BONI_AVE.jpg"
                             alt=""
@@ -330,30 +329,27 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                                 <h1 className="hub-display w-full text-white">
                                 Academic Resource <span className="hub-display-accent">Dashboard</span>
                             </h1>
-                                <p className="hub-lead mt-5 max-w-2xl text-slate-200">
+                                <p className="hub-lead mt-3 max-w-2xl text-slate-200">
                                 Access official student references, published guides, and the academic calendar from one page.
                             </p>
-                                <p className="hub-academic-year mt-7">Academic Year 2026 - 2027</p>
+                                <p className="hub-academic-year mt-4">Academic Year 2026 - 2027</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section className="relative z-10 pb-8 md:pb-10">
+            <section className="relative z-10 pb-6 md:pb-8">
                 <div className="container-main mx-auto w-full max-w-7xl">
-                    <div className="hub-command-band p-6 md:p-7">
-                        <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+                    <div className="hub-command-band">
+                        <div className="mb-4">
                             <div>
                                 <p className="text-xs uppercase tracking-[0.16em] text-slate-400">Quick Access</p>
                                 <h2 className="mt-2 text-2xl font-semibold text-white">Primary Sections</h2>
                             </div>
-                            <p className="max-w-xl text-sm leading-relaxed text-slate-300">
-                                Open the main hub sections directly from the dashboard.
-                            </p>
                         </div>
 
-                        <div className="hub-actions-grid grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                        <div className="hub-actions-grid grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
                             {quickActions.map((item) => (
                                 <button
                                     key={item.id}
@@ -364,16 +360,15 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                                     <div className={`hub-shortcut-icon ${item.accentClassName}`}>
                                         <item.icon size={20} />
                                     </div>
-                                    <div className="hub-shortcut-body mt-5 flex items-start justify-between gap-3">
-                                        <div>
-                                            <p className="text-sm font-semibold text-white">{item.title}</p>
-                                            <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.summary}</p>
-                                        </div>
-                                        {item.isLocked ? <Lock size={16} className="text-slate-400 shrink-0 mt-1" /> : <ArrowRight size={16} className="text-amber-200 shrink-0 mt-1" />}
+                                    <div className="min-w-0 flex-1">
+                                        <p className="truncate text-sm font-semibold text-white">{item.title}</p>
+                                        {item.isLocked ? <p className="mt-0.5 text-xs text-slate-400">Temporarily unavailable</p> : null}
                                     </div>
-                                    <div className="hub-shortcut-meta mt-5">
-                                        <span className="hub-shortcut-badge">{item.badge}</span>
-                                    </div>
+                                    {item.isLocked
+                                        ? <Lock size={16} className="shrink-0 text-slate-400" aria-hidden="true" />
+                                        : item.destination === 'section'
+                                            ? <ArrowDown size={16} className="shrink-0 text-amber-200" aria-hidden="true" />
+                                            : <ArrowRight size={16} className="shrink-0 text-amber-200" aria-hidden="true" />}
                                 </button>
                             ))}
                         </div>
@@ -381,14 +376,9 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                 </div>
             </section>
 
-            <section id="student-guides" className="relative z-10 pb-8 md:pb-10 scroll-mt-24">
+            <section id="student-guides" className="relative z-10 pb-6 md:pb-8 scroll-mt-24">
                 <div className="container-main mx-auto w-full max-w-7xl">
-                    <div className="hub-reading-room p-6 md:p-7">
-                        <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-                            <div>
-                                <h2 className="text-2xl font-semibold text-white">Document Library</h2>
-                            </div>
-                        </div>
+                    <div className="hub-reading-room">
 
                         {guidesLoading ? (
                             <div className="hub-empty-state">Loading documents...</div>
@@ -402,21 +392,24 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                             </div>
                         ) : (
                             <>
-                                <div className="mb-6 grid gap-3 md:grid-cols-[minmax(0,1fr)_15rem_auto]">
+                                <div className="mb-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+                                    <h2 className="text-2xl font-semibold text-white">Document Library</h2>
+                                    <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_15rem_auto] xl:w-[44rem]">
                                     <label className="relative block">
                                         <span className="sr-only">Search the document library</span>
                                         <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-                                        <input value={guideSearch} onChange={(event) => setGuideSearch(event.target.value)} type="search" placeholder="Search documents" className="min-h-11 w-full border border-white/10 bg-black/10 py-2.5 pl-10 pr-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-amber-200/50" />
+                                        <input value={guideSearch} onChange={(event) => setGuideSearch(event.target.value)} type="search" placeholder="Search documents" className="min-h-10 w-full rounded-md border border-white/10 bg-black/10 py-2 pl-10 pr-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-amber-200/50 focus:ring-1 focus:ring-amber-200/25" />
                                     </label>
                                     <label className="relative block">
                                         <span className="sr-only">Filter documents by category</span>
-                                        <select value={guideCategory} onChange={(event) => setGuideCategory(event.target.value)} className="min-h-11 w-full appearance-none border border-white/10 bg-black/10 px-3 py-2.5 pr-10 text-sm text-white outline-none [color-scheme:dark] focus:border-amber-200/50 [&>option]:bg-slate-950 [&>option]:text-white">
+                                        <select value={guideCategory} onChange={(event) => setGuideCategory(event.target.value)} className="min-h-10 w-full appearance-none rounded-md border border-white/10 bg-black/10 px-3 py-2 pr-10 text-sm text-white outline-none [color-scheme:dark] focus:border-amber-200/50 focus:ring-1 focus:ring-amber-200/25 [&>option]:bg-slate-950 [&>option]:text-white">
                                             <option value="">All categories</option>
                                             {HUB_GUIDE_CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}
                                         </select>
                                         <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-300" aria-hidden="true" />
                                     </label>
-                                    <button type="button" onClick={() => { setGuideSearch(''); setGuideCategory(''); }} disabled={!guideSearch && !guideCategory} className="min-h-11 border border-white/10 px-3 text-sm font-semibold text-slate-200 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40">Clear</button>
+                                    <button type="button" onClick={() => { setGuideSearch(''); setGuideCategory(''); }} disabled={!guideSearch && !guideCategory} className="min-h-10 rounded-md border border-white/10 px-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/5 focus:outline-none focus:ring-1 focus:ring-amber-200/25 disabled:cursor-not-allowed disabled:opacity-40">Clear</button>
+                                    </div>
                                 </div>
 
                                 <div className="grid gap-6 xl:grid-cols-[320px_minmax(0,1fr)]">
@@ -429,12 +422,15 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                                                 <button
                                                     key={guide.id}
                                                     type="button"
-                                                    onClick={() => { setSelectedGuideId(guide.id); setGuidePreviewOpen(false); }}
+                                                    onClick={() => {
+                                                        setSelectedGuideId(guide.id);
+                                                        setGuidePreviewOpen(false);
+                                                    }}
                                                     className={`hub-guide-list-item ${isSelected ? 'hub-guide-list-item-active' : ''}`}
                                                 >
                                                     <div className="flex items-start justify-between gap-3">
                                                         <div className="min-w-0">
-                                                            <p className="text-sm font-semibold text-white break-words">{guide.title}</p>
+                                                            <p className="break-words text-sm font-semibold text-white">{displayGuideTitle(guide.title)}</p>
                                                             {guide.description ? (
                                                                 <p className="mt-1 text-xs leading-relaxed text-slate-400">{guide.description}</p>
                                                             ) : null}
@@ -450,7 +446,7 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                                     <div className="hub-guide-preview-shell">
                                         <div className="hub-guide-preview-header">
                                             <div>
-                                                <h3 className="text-2xl font-semibold text-white">{selectedGuide.title}</h3>
+                                                <h3 className="text-2xl font-semibold text-white">{displayGuideTitle(selectedGuide.title)}</h3>
                                                 {selectedGuide.description ? (
 
                                                     <p className="mt-2 text-sm leading-relaxed text-slate-300">{selectedGuide.description}</p>
@@ -479,26 +475,39 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                                             </div>
                                         </div>
 
-                                        <div className={`hub-preview-frame pdf-embed-shell ${guidePreviewOpen ? 'min-h-[46rem]' : 'min-h-[18rem]'}`}>
-                                            {shouldAttemptGuideEmbed && guidePreviewOpen ? (
+                                        {guidePreviewOpen && shouldAttemptGuideEmbed ? (
+                                            <div className="hub-preview-frame pdf-embed-shell min-h-[46rem]">
                                                 <iframe
-                                                    title={`${selectedGuide.title} PDF Preview`}
+                                                    title={`${displayGuideTitle(selectedGuide.title)} PDF Preview`}
                                                     src={selectedGuidePreviewUrl}
                                                     className="h-[46rem]"
                                                     loading="lazy"
                                                     referrerPolicy="strict-origin-when-cross-origin"
                                                 />
-                                            ) : (
-                                                <div className={`${guidePreviewOpen ? 'h-[46rem]' : 'h-[18rem]'} flex flex-col items-center justify-center text-center p-8 bg-slate-900/60`}>
-                                                    {!guidePreviewOpen && shouldAttemptGuideEmbed ? (
-                                                        <button type="button" onClick={() => setGuidePreviewOpen(true)} className="hub-action-primary">
+                                            </div>
+                                        ) : (
+                                            <div className="hub-preview-frame flex min-h-[18rem] items-center border border-white/10 bg-white/5 p-6">
+                                                <div className="max-w-md">
+                                                    <p className="text-sm font-semibold text-white">PDF document</p>
+                                                    <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-xs">
+                                                        <div>
+                                                            <dt className="uppercase tracking-wide text-slate-500">Format</dt>
+                                                            <dd className="mt-1 text-slate-300">PDF</dd>
+                                                        </div>
+                                                        <div>
+                                                            <dt className="uppercase tracking-wide text-slate-500">Category</dt>
+                                                            <dd className="mt-1 text-slate-300">{selectedGuide.category}</dd>
+                                                        </div>
+                                                    </dl>
+                                                    {shouldAttemptGuideEmbed ? (
+                                                        <button type="button" onClick={() => setGuidePreviewOpen(true)} className="hub-action-primary mt-6">
                                                             <Search size={15} />
-                                                            Load preview
+                                                            Preview PDF
                                                         </button>
-                                                    ) : <p className="text-sm font-semibold text-white">Preview unavailable</p>}
+                                                    ) : <p className="mt-6 text-sm text-slate-400">Preview unavailable. Use the document actions above instead.</p>}
                                                 </div>
-                                            )}
-                                        </div>
+                                            </div>
+                                        )}
                                     </div>
                                 ) : null}
                             </div>
@@ -508,47 +517,34 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                 </div>
             </section>
 
-            <section id="academic-calendar" className="relative z-10 pb-14 md:pb-16 scroll-mt-24">
+            <section id="academic-calendar" className="relative z-10 pb-10 md:pb-12 scroll-mt-24">
                 <div className="container-main mx-auto w-full max-w-7xl">
-                    <div className="hub-calendar-feature p-6 md:p-7">
-                        <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+                    <div className="hub-calendar-feature">
+                        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
                             <div>
                                 <p className="text-xs uppercase tracking-[0.16em] text-slate-400">Academic Calendar</p>
-                                <h2 className="mt-2 text-2xl font-semibold text-white">Calendar Overview</h2>
+                                <h2 className="mt-2 text-2xl font-semibold text-white">Academic Calendar 2026–2027</h2>
                             </div>
-                            <p className="max-w-xl text-sm leading-relaxed text-slate-300">
-                                Review the current academic calendar and open the expanded view when needed.
-                            </p>
+                            <button type="button" onClick={openLightbox} className="hub-action-secondary text-sm">
+                                <Search size={15} />
+                                Open full calendar
+                            </button>
                         </div>
 
-                        <button
-                            type="button"
-                            onClick={openLightbox}
-                            className="hub-calendar-card group"
-                        >
-                            <div className="hub-calendar-overlay">
-                                <div className="hub-calendar-overlay-icon">
-                                    <Search className="text-white" size={24} />
+                        <div className="hub-calendar-preview">
+                            <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                                <div className="relative w-full aspect-[1/1.4] bg-white md:aspect-[16/10]">
+                                    <Image
+                                        src="/images/ACADEMIC_CALENDAR_2026_2027.jpg"
+                                        alt="Academic Calendar 2026-2027"
+                                        fill
+                                        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1024px"
+                                        className="object-contain"
+                                    />
                                 </div>
-                                <p className="mt-3 text-sm font-semibold text-white">Open calendar</p>
                             </div>
-                            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-white/10">
-                                <div>
-                                    <p className="text-sm font-semibold text-white">Academic Calendar</p>
-                                    <p className="text-xs text-slate-400 mt-1">School Year 2026-2027</p>
-                                </div>
-                                <span className="hub-mini-chip">Interactive lightbox</span>
-                            </div>
-                            <div className="relative w-full aspect-[1/1.4] md:aspect-[16/10] bg-white">
-                                <Image
-                                    src="/images/ACADEMIC_CALENDAR_2026_2027.jpg"
-                                    alt="Academic Calendar 2026-2027"
-                                    fill
-                                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1024px"
-                                    className="object-contain"
-                                />
-                            </div>
-                        </button>
+                        </div>
+                        <p className="mt-3 text-xs text-slate-400">Open the full calendar to zoom and pan.</p>
 
                     </div>
                 </div>
@@ -631,7 +627,7 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                 .hub-command-band,
                 .hub-reading-room,
                 .hub-calendar-feature {
-                    padding-top: 1.75rem;
+                    padding-top: 1.5rem;
                 }
 
                 .hub-command-band {
@@ -684,37 +680,18 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                 }
 
                 .hub-shortcut-card {
-                    position: relative;
-                    overflow: hidden;
-                    border-radius: 0.75rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                    min-width: 0;
+                    border-radius: 0.65rem;
                     border: 1px solid rgba(255, 255, 255, 0.1);
                     background: rgba(6, 16, 28, 0.2);
-                    padding: 1.4rem;
+                    padding: 0.875rem;
+                    text-align: left;
                     transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
                     backface-visibility: hidden;
                     contain: layout style paint;
-                    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-                }
-
-                .hub-shortcut-card::after {
-                    content: '';
-                    position: absolute;
-                    left: 0.75rem;
-                    bottom: 0.6rem;
-                    width: 2.25rem;
-                    height: 1.05rem;
-                    background:
-                        linear-gradient(130deg, rgba(214, 238, 255, 0.14), rgba(214, 238, 255, 0.02)),
-                        repeating-linear-gradient(135deg, rgba(214, 238, 255, 0.11) 0 1px, transparent 1px 5px);
-                    clip-path: polygon(0 20%, 100% 0, 84% 100%, 0 100%);
-                    opacity: 0.42;
-                    z-index: 0;
-                    pointer-events: none;
-                }
-
-                .hub-shortcut-card > * {
-                    position: relative;
-                    z-index: 1;
                 }
 
                 .hub-shortcut-card:hover {
@@ -723,19 +700,7 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                 }
 
                 .hub-actions-grid .hub-shortcut-card {
-                    min-height: 100%;
-                    display: flex;
-                    flex-direction: column;
-                }
-
-                .hub-shortcut-body {
-                    flex: 1 1 auto;
-                }
-
-                .hub-shortcut-meta {
-
-                    margin-top: auto;
-                    padding-top: 1.25rem;
+                    min-height: 0;
                 }
 
                 .hub-actions-grid .hub-shortcut-card:first-child {
@@ -751,11 +716,6 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                     box-shadow: none;
                 }
 
-                .hub-actions-grid .hub-shortcut-card:first-child .hub-shortcut-badge {
-                    background: rgba(245, 158, 11, 0.2);
-                    border-color: rgba(245, 158, 11, 0.34);
-                }
-
                 .hub-shortcut-card-disabled {
                     opacity: 0.78;
                 }
@@ -764,15 +724,10 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                     cursor: pointer;
                 }
 
-                .hub-shortcut-card-locked .hub-shortcut-badge {
-                    background: rgba(148, 163, 184, 0.14);
-                    border-color: rgba(148, 163, 184, 0.18);
-                    color: #e2e8f0;
-                }
-
                 .hub-shortcut-icon {
-                    width: 2.85rem;
-                    height: 2.85rem;
+                    width: 2.5rem;
+                    height: 2.5rem;
+                    flex-shrink: 0;
                     border-radius: 0.55rem;
                     display: inline-flex;
                     align-items: center;
@@ -795,30 +750,6 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
 
                 .hub-accent-slate {
                     background: linear-gradient(135deg, rgba(100, 116, 139, 0.24), rgba(51, 65, 85, 0.18));
-                }
-
-                .hub-shortcut-badge,
-                .hub-mini-chip {
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    border-radius: 0.45rem;
-                    padding: 0.3rem 0.58rem;
-                    font-size: 0.72rem;
-                    font-weight: 600;
-                    letter-spacing: 0.03em;
-                }
-
-                .hub-shortcut-badge {
-                    background: rgba(245, 158, 11, 0.12);
-                    border: 1px solid rgba(245, 158, 11, 0.18);
-                    color: #fde68a;
-                }
-
-                .hub-mini-chip {
-                    background: rgba(255, 255, 255, 0.06);
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                    color: rgba(226, 232, 240, 0.88);
                 }
 
                 .hub-action-primary,
@@ -916,7 +847,7 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                     border-radius: 0.65rem;
                     border: 1px solid rgba(148, 163, 184, 0.22);
 
-                    background: #f8fafc;
+                    background: rgba(255, 255, 255, 0.05);
                     box-shadow: none;
                     contain: layout style paint;
                     backface-visibility: hidden;
@@ -931,45 +862,14 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                     color: rgba(226, 232, 240, 0.92);
                 }
 
-                .hub-calendar-card {
+                .hub-calendar-preview {
                     position: relative;
-                    overflow: hidden;
                     width: 100%;
                     padding: 0;
-                    border-radius: 0.85rem;
-                    border: 1px solid rgba(255, 255, 255, 0.1);
-                    background: rgba(6, 16, 28, 0.18);
-                    cursor: pointer;
+                    border: 0;
+                    background: transparent;
                     display: block;
-                }
-
-                .hub-calendar-overlay {
-                    position: absolute;
-                    inset: 0;
-                    z-index: 10;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    justify-content: center;
-                    opacity: 0;
-                    transition: opacity 0.2s ease;
-                    background: linear-gradient(180deg, rgba(7, 18, 32, 0.18), rgba(7, 18, 32, 0.6));
-                }
-
-                .hub-calendar-card:hover .hub-calendar-overlay {
-                    opacity: 1;
-                }
-
-                .hub-calendar-overlay-icon {
-                    width: 3.5rem;
-                    height: 3.5rem;
-                    border-radius: 0.65rem;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    background: rgba(255, 255, 255, 0.14);
-                    border: 1px solid rgba(255, 255, 255, 0.16);
-                    backdrop-filter: blur(6px);
+                    text-align: left;
                 }
 
                 @media (min-width: 768px) {
@@ -980,11 +880,7 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
 
                 @media (min-width: 1280px) {
                     .hub-actions-grid {
-                        grid-template-columns: repeat(4, minmax(0, 1fr));
-                    }
-
-                    .hub-actions-grid .hub-shortcut-card:first-child {
-                        grid-column: auto;
+                        grid-template-columns: repeat(5, minmax(0, 1fr));
                     }
 
                 }
@@ -993,12 +889,7 @@ export default function HubClient({ initialGuides = [] }: { initialGuides?: HubG
                     .hub-masthead,
                     .hub-shortcut-card,
                     .hub-guides-sidebar,
-                    .hub-guide-preview-shell,
-                    .hub-calendar-card {
-                        border-radius: 0.75rem;
-                    }
-
-                    .hub-guides-sidebar {
+                    .hub-guide-preview-shell {
                         border-right: 0;
                         border-bottom: 1px solid rgba(244, 192, 82, 0.24);
                         padding-right: 0;

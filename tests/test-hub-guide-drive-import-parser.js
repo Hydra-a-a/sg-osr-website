@@ -10,6 +10,7 @@ const assert = require('assert');
   assert.deepStrictEqual(guides.map((guide) => guide.title), ['Academic Calendar', 'Student Handbook']);
   assert.deepStrictEqual(guides.map((guide) => guide.sortOrder), [0, 1]);
   assert.strictEqual(guides[0].driveFileId, 'alpha');
+  assert.ok(guides.every((guide) => guide.category === 'Student Handbooks & Policies'));
   assert.deepStrictEqual(summarizeHubGuideDriveImport([1, 2, 3], guides), { scannedFiles: 3, pdfFiles: 2, skippedNonPdfFiles: 1, guideTitles: ['Academic Calendar', 'Student Handbook'] });
   console.log('test-hub-guide-drive-import-parser: PASS');
 })().catch((error) => {

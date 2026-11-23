@@ -14,6 +14,7 @@ for (const model of ['NewsPost', 'DirectoryEntry', 'QuickLink', 'HubGuide']) {
 }
 
 const content = read('lib/admin-content.ts');
+const hubGuideCategories = read('lib/hub-guide-categories.ts');
 for (const type of ['directory', 'news', 'hub-guide', 'quick-link']) assert.match(content, new RegExp(`['"]?${type}['"]?`));
 assert.match(content, /CONTENT_VERSION_CONFLICT/);
 assert.match(content, /AdminContentRevision/);
@@ -22,6 +23,9 @@ assert.match(content, /stageHubGuideFileDraft/);
 assert.match(content, /HUB_GUIDE_PDF_MAX_BYTES/);
 assert.match(content, /baseVersion === 0/);
 assert.match(content, /version: 1/);
+assert.match(content, /z\.enum\(HUB_GUIDE_CATEGORIES\)/);
+assert.match(hubGuideCategories, /normalizeHubGuideCategory/);
+for (const category of ['Student Handbooks & Policies', 'Academics & Enrollment', 'Student Government & Organizations', 'Forms & Processes']) assert.match(hubGuideCategories, new RegExp(category));
 
 const api = read('app/api/admin/content/[contentType]/[id]/publish/route.ts');
 assert.match(api, /requireActiveDatabaseOfficer/);
@@ -52,6 +56,7 @@ assert.match(ui, /if \(isCreating\) \{\s*router\.replace/);
 assert.match(ui, /Browse PDF/);
 assert.match(ui, /onDrop=\{dropHubGuideFile\}/);
 assert.match(ui, /Uploading PDF/);
+assert.match(ui, /HUB_GUIDE_CATEGORIES\.map/);
 assert.match(ui, /useSearchParams/);
 assert.doesNotMatch(ui, /studentEmail|trackingToken|submitterEmail/);
 

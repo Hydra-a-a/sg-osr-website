@@ -29,7 +29,7 @@ export default function AdminDisclosure({
 
     return (
         <details
-            className={`group border border-white/10 bg-white/[0.025] ${className}`}
+            className={`group rounded-md border border-white/10 bg-slate-900/30 ${className}`}
             open={resolvedOpen}
             onToggle={(event) => {
                 const nextOpen = event.currentTarget.open;

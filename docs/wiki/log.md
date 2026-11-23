@@ -180,3 +180,52 @@ Backlinks: [[index]] | [[README]]
 - Refined `audit:performance` to report `observedLongTaskBlockingMs` over a three-second diagnostic window without treating the browser-side proxy as release TBT. Added `audit:lighthouse`, which self-starts a production server on a free loopback port, runs three mobile Lighthouse samples per route with median TBT/LCP/CLS aggregation, records long-task URLs and dev-resource detections, and uses Windows-safe temporary Chrome profiles/cleanup. `AUDIT_ENFORCE=0` remains advisory in CI until preview stability is established.
 - Corrected four-route Lighthouse medians passed the numeric gates with empty dev-resource sets: Home `124 ms` TBT / `2.974 s` LCP, Hub `98 ms` / `3.202 s`, directory `101 ms` / `2.986 s`, grievance `127 ms` / `2.792 s`; CLS was `0` across routes. The custom audit passed its budgets.
 - `node --check` for audit scripts/config, `npm run test:readiness`, security, TypeScript, lint (two existing HubClient warnings), build, and seven-route/two-viewport accessibility checks passed. Production `npm audit` found no High/Critical vulnerabilities and nine existing Low/Moderate advisories. Two provider preview runs remain required before flipping `AUDIT_ENFORCE=1`; no live DB/provider/deployment actions were performed.
+
+## 2026-09-05 - Zero-cost commute pulse
+
+- Added a Neon-backed, text-first commute pulse for RTU Boni, RTU Pasig, and the campus connection. Public data is structured and excludes reporter identity/private notes; RTU reports expire by condition and require independent confirmation.
+- Added active-officer moderation, allowlisted official transport links, and 7/30/90-day student-action metrics to the existing community-routes workspace. The additive Prisma migration was created but not deployed.
+- MapLibre now loads OpenFreeMap only after `View map`, uses a Metro Manila-area bound and zoom ceiling of 16, and renders popup labels as text. Paid Google Directions was removed from the baseline; external geocoding is opt-in and ordinary Google Maps navigation links remain.
+
+## 2026-09-06 - Self-hosted Facebook news automation
+
+- Added a localhost-only Windows Docker Compose bundle and sanitized n8n workflow that calls the protected news sync every ten minutes, retries three times, and emails the operator on final failure. No credential values are committed and n8n does not access Sheets or Neon directly.
+- Hardened the shared sync for authorized Meta Graph API v26 Page reads, three-at-a-time concurrency, three-second timeouts, hashtag-gated admission, real change detection, officer-override preservation, sanitized partial failures, one `NEWS_SOURCE` write target, and public-news cache invalidation.
+- Focused news, cache, rate-limit, same-origin, TypeScript, lint, and the complete local security suite passed. No live Meta, Sheets, Neon, n8n, build-provider, or deployment action was performed.
+
+## 2026-09-06 - SSC digital transparency portal local closeout
+
+- Completed the SSC transparency integration: active-Neon-officer page and API protection, private Classroom intake/reconciliation, two-officer report publication, protected staged-PDF preview, public projections, feedback ownership, corrections, and withdrawal behavior. The additive migration and dedicated Drive-folder configuration remain undeployed.
+- Ready and publish transitions now recheck live managed-folder availability, emergency withdrawal keeps document responses `no-store`, and interrupted PDF-upload responses retain a private review signal instead of deleting a document that may already be committed.
+- Focused transparency/Classroom/PDF/security-boundary checks, TypeScript, lint, synthetic mobile/desktop axe coverage, and accessibility-pipeline coverage passed locally. No real environment file, provider, Neon migration, deployment, seed, commit, or push was used.
+- The public dashboard now treats only the missing-table `P2021` produced before this additive migration is deployed as an empty portal. This prevents a runtime crash during staged rollout without making the officer workflow available before its database schema exists.
+
+## 2026-09-08 - Code-scanning security remediation
+
+- Replaced Facebook string matching with parsed HTTPS hostname allowlisting, and constrained manual news unfurling to validated Facebook redirects with a three-second request timeout.
+- Clarified the plain-text normalization boundary, switched short generated IDs to `crypto.randomInt`, and refreshed compatible lockfile dependencies. Prisma-pinned `deepmerge-ts` and `mysql2` findings remain pending an upstream-supported Prisma update rather than a forced transitive override.
+- Focused scanner-remediation checks, TypeScript, lint, the complete security suite, and Prisma generation passed. No provider, database, or deployment action was performed for this remediation.
+
+## 2026-11-19 - OSR presentation and announcement media closeout
+
+- Refined the public OSR presentation without changing routing or content contracts: the OSR breadcrumb rail uses route-scoped responsive styling, the landing page removes redundant presentation-only chrome, and announcement cards link to the full feed after clamping their summaries.
+- `SlideParser` now renders an announcement image wrapper only after its client-side preload succeeds and removes it after a final image error. `test:navigation-ux-rail`, `test:slide-parser-scroll-accessibility`, TypeScript, targeted lint, eight-route/two-viewport accessibility auditing, and desktop/mobile browser checks passed.
+
+## 2026-11-19 - Shared public navigation rail
+
+- Applied the compact dark, wrapping breadcrumb rail to every eligible public route through `SectionNavigationRail`, without changing route eligibility or breadcrumb data. The focused rail test, TypeScript, targeted lint, eight-route/two-viewport accessibility audit, and desktop/mobile keyboard-focus and reduced-motion browser checks passed.
+
+## 2026-11-23 - Hub calendar lightbox interaction
+
+- Restored zoom and pan transforms for the Hub Academic Calendar lightbox, retaining its control, pinch/pan, and wheel interactions. The calendar preview is now an embedded content plane with explicit full-calendar actions, and the lightbox uses configured image quality `78`.
+- Added `test-hub-calendar-lightbox`; its focused check, Hub guide/PDF gating, TypeScript, lint (with two pre-existing HubClient warnings), `/hub` accessibility auditing, diff checks, and desktop/mobile browser verification passed.
+
+## 2026-11-23 - Hub compact presentation and guide previews
+
+- Compacted the public Hub presentation without changing its data contracts: quick access distinguishes in-page from route navigation, guide results show metadata before an explicit PDF preview, and the calendar has a static framed image with one header `Open full calendar` control. The existing lightbox keeps control, pinch/pan, and wheel zoom at configured image quality `78`.
+- `test-hub-calendar-lightbox`, Hub guide/PDF gating, TypeScript, scoped lint (two pre-existing HubClient internal-navigation warnings), `/hub` accessibility auditing, the accessibility-audit pipeline, diff checks, and desktop/mobile browser checks passed. Full-repository lint still has unrelated existing errors outside the Hub scope.
+
+## 2026-11-23 - Shared account-menu transition
+
+- Kept the session-backed desktop account menu mounted through close/open transitions, linked its trigger and panel with ARIA state, and added paint isolation, a gold top edge, and reduced-motion-safe transition behavior without changing the approved session projection or sign-out boundary.
+- The focused navbar guard, TypeScript, targeted `NavbarClient` lint, `/hub` accessibility audit, and diff check passed. Public route smoke was clean; an authenticated menu visual state was unavailable locally, so the source guard covers both visibility paths.

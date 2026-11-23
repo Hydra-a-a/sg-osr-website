@@ -1,60 +1,60 @@
 'use client';
 
-import { Paperclip, ScrollText } from 'lucide-react';
+import { Paperclip } from 'lucide-react';
 import type { TrackTicket } from '@/components/track/types';
 
-export function TrackCaseDetails({ ticket }: { ticket: TrackTicket }) {
-    return (
-        <section className="rounded-3xl border border-white/10 bg-[linear-gradient(145deg,rgba(12,22,36,0.72),rgba(11,20,34,0.56))] shadow-[0_20px_50px_rgba(4,10,22,0.2)] p-6">
-            <div className="mb-5">
-                <h3 className="text-xl font-semibold tracking-tight text-white">Case details</h3>
-            </div>
+interface TrackCaseDetailsProps {
+    ticket: TrackTicket;
+    submittedAtLabel: string;
+}
 
-            <div className="grid gap-0 overflow-hidden rounded-2xl border border-white/10 bg-black/10 text-sm sm:grid-cols-2">
-                <div className="border-b border-r border-white/10 p-4 sm:border-b-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">Student ID</p>
-                    <p className="mt-2 font-medium text-white">{ticket.studentId || 'N/A'}</p>
+export function TrackCaseDetails({ ticket, submittedAtLabel }: TrackCaseDetailsProps) {
+    return (
+        <section className="border-t border-white/10 pt-4" aria-labelledby="ticket-details-title">
+            <h3 id="ticket-details-title" className="sr-only">Case details</h3>
+
+            <dl className="grid gap-x-5 gap-y-4 text-sm sm:grid-cols-2 xl:grid-cols-4">
+                <div className="min-w-0">
+                    <dt className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">Student ID</dt>
+                    <dd className="break-words font-medium text-white">{ticket.studentId || 'N/A'}</dd>
                 </div>
-                <div className="border-b border-white/10 p-4 sm:border-b-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">Campus</p>
-                    <p className="mt-2 font-medium text-white">{ticket.campus || 'N/A'}</p>
+                <div className="min-w-0">
+                    <dt className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">Campus</dt>
+                    <dd className="break-words font-medium text-white">{ticket.campus || 'N/A'}</dd>
                 </div>
-                <div className="p-4 sm:col-span-2">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">College / Institute</p>
-                    <p className="mt-2 font-medium text-white">{ticket.college || 'N/A'}</p>
+                <div className="min-w-0">
+                    <dt className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">College / Institute</dt>
+                    <dd className="break-words font-medium text-white">{ticket.college || 'N/A'}</dd>
                 </div>
-            </div>
+                <div className="min-w-0">
+                    <dt className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">Submitted</dt>
+                    <dd className="break-words font-medium text-white">{submittedAtLabel}</dd>
+                </div>
+            </dl>
 
             {ticket.complaintNarrative?.trim() ? (
-                <div className="mt-5 rounded-xl border border-white/10 bg-black/10 p-5">
-                    <div className="flex items-center gap-2">
-                        <ScrollText size={16} className="text-slate-400" />
-                        <p className="text-sm font-semibold text-white">Complaint narrative</p>
-                    </div>
-                    <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">{ticket.complaintNarrative}</p>
+                <div className="mt-5 border-t border-white/10 pt-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">Complaint narrative</p>
+                    <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">{ticket.complaintNarrative}</p>
                 </div>
             ) : null}
 
             {ticket.attachmentUrl?.trim() ? (
-                <div className="mt-5 rounded-xl border border-white/10 bg-black/10 p-4">
-                    <div className="flex items-center gap-2">
-                        <Paperclip size={15} className="text-slate-400" />
-                        <p className="text-sm font-semibold text-white">Original attachment</p>
-                    </div>
-                    <div className="mt-2">
-                        {ticket.attachmentUrl.startsWith('https://') ? (
-                            <a
-                                href={ticket.attachmentUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="text-sm font-medium text-sky-200 hover:underline"
-                            >
-                                View attachment
-                            </a>
-                        ) : (
-                            <p className="text-sm text-slate-400">Attachment link is unavailable.</p>
-                        )}
-                    </div>
+                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
+                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">Original attachment</span>
+                    {ticket.attachmentUrl.startsWith('https://') ? (
+                        <a
+                            href={ticket.attachmentUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-sky-200 hover:underline focus:outline-none focus:ring-2 focus:ring-sky-300/40"
+                        >
+                            <Paperclip size={15} />
+                            View attachment
+                        </a>
+                    ) : (
+                        <p className="text-sm text-slate-400">Attachment link is unavailable.</p>
+                    )}
                 </div>
             ) : null}
         </section>

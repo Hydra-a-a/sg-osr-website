@@ -84,7 +84,7 @@ The app has a Neon Postgres + Prisma data layer connected to the existing Neon o
 - `lib/prisma.ts` is the server-only Prisma entrypoint and uses `DATABASE_URL`.
 - `lib/auth-access.ts` is the first source-switchable repository; it defaults to Sheets and supports `db` plus `db-with-sheets-fallback`.
 - `prisma.config.ts` uses `DIRECT_URL` for Prisma CLI migration/admin commands.
-- `prisma/schema.prisma` models auth users, tickets, proposals, notification jobs, commute routes, and public content/config.
+- `prisma/schema.prisma` models auth users, tickets, proposals, notification jobs, commute routes and live alerts, and public content/config.
 - `lib/db-access-policy.ts` lists DB roles, runtime/migration env vars, sanitized export views, and blocked private export fields.
 - `.neon` stores safe Neon org/project context only. DB credentials stay in local/deployment env vars and must not be copied into the wiki or logs.
 - `@neondatabase/serverless` is a direct dependency alongside `@prisma/adapter-neon`.
@@ -97,6 +97,21 @@ The app has a Neon Postgres + Prisma data layer connected to the existing Neon o
 - Active Neon officers manually enter `CSO` bulletins through `/services/admin/lost-found` until a stable CSO feed contract with an idempotent reference field exists. Authenticated RTU students submit `STUDENT` reports, which default to `PENDING_REVIEW`.
 - Public repository projections include only `PUBLISHED` and `RESOLVED` items. Submitter identity, review notes, and raw Drive URLs remain outside the public response; attachments are addressed by item-scoped public IDs and streamed through the media proxy.
 - `preflight:db` verifies the three lost-and-found tables and reports aggregate item, attachment, and comment counts without exposing private rows. The production runbook covers controlled CSO, student, moderation, media, and attachment-limit checks.
+
+## Commute Pulse Vertical Slice
+
+- `CommuteAlert` and `CommuteAlertConfirmation` are Neon-native models defined by the additive `20260905000000_commute_live_feed` migration. The migration is committed but must be deployed separately before the live feed is enabled in a live environment.
+- Public reads return only active, unexpired structured conditions, official source fields, timestamps, and confirmation counts. Reporter email and the optional officer-only note never enter the public projection.
+- RTU-authenticated students can post a bounded condition and confirm another student's report. Duplicate reports, duplicate confirmations, self-confirmations, and confirmations on official or expired updates are rejected; reports expire automatically by condition.
+- Active Neon officers can publish time-limited notices from allowlisted transport-agency domains and resolve or hide reports. The same officer surface shows rolling 7-, 30-, and 90-day student-action counts for ROI review.
+
+## SSC Transparency Vertical Slice
+
+- The additive `20260906000000_ssc_transparency` migration introduces private Classroom intake, versioned SSC reports and budget lines, and student-owned feedback. It has not been deployed.
+- Public loaders expose only published, superseded, or withdrawn report projections. Leader identity, source links, review notes, officer identities, and feedback stay private; withdrawn reports retain only the public notice and block PDF delivery.
+- Until that additive migration is deployed, the public loader converts only Prisma `P2021` for `TransparencyReport` into the portal's existing no-report state. It does not hide other database failures, and the protected workflow remains unavailable until rollout.
+- Approved PDFs use the dedicated restricted Drive folder and are streamed only through same-origin no-store routes. Ready and publication transitions recheck the managed PDF's live folder availability; public document authorization is rechecked after provider latency.
+- `/services/admin/transparency` requires both the shared officer guard and an active Neon officer record, so development simulation cannot enter the workspace or its APIs. A second active officer publishes a ready report; corrections retain the earlier public document and withdrawals preserve history without serving the PDF.
 
 ## Durable Submission Attempts
 

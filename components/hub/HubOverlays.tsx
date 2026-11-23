@@ -31,6 +31,7 @@ export default function HubOverlays({
     const dragStart = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
     const initialDistance = useRef<number | null>(null);
     const initialZoom = useRef(1);
+    const calendarSurfaceRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         if (!lightboxOpen) {
@@ -50,6 +51,21 @@ export default function HubOverlays({
             document.body.style.overflow = originalOverflow;
             document.body.style.paddingRight = originalPaddingRight;
         };
+    }, [lightboxOpen]);
+
+    useEffect(() => {
+        if (!lightboxOpen || !calendarSurfaceRef.current) {
+            return;
+        }
+
+        const surface = calendarSurfaceRef.current;
+        const handleNativeWheel = (event: WheelEvent) => {
+            event.preventDefault();
+            setZoom((current) => Math.min(Math.max(current + (event.deltaY > 0 ? -0.15 : 0.15), 0.5), 4));
+        };
+
+        surface.addEventListener('wheel', handleNativeWheel, { passive: false });
+        return () => surface.removeEventListener('wheel', handleNativeWheel);
     }, [lightboxOpen]);
 
     if (typeof document === 'undefined') {
@@ -118,11 +134,6 @@ export default function HubOverlays({
         }
     };
 
-    const handleWheel = (event: React.WheelEvent) => {
-        event.preventDefault();
-        setZoom((current) => Math.min(Math.max(current + (event.deltaY > 0 ? -0.15 : 0.15), 0.5), 4));
-    };
-
     return createPortal(
         <>
             {lockedFeatureNotice && (
@@ -188,12 +199,12 @@ export default function HubOverlays({
                     </div>
 
                     <div
-                        className={`calendar-lightbox-surface relative z-[10000] w-[90vw] h-[85vh] overflow-hidden rounded-2xl ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+                        ref={calendarSurfaceRef}
+                        className={`calendar-lightbox-surface relative z-[10000] h-[85vh] w-[90vw] touch-none overflow-hidden rounded-xl ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
                         onPointerDown={handlePointerDown}
                         onPointerMove={handlePointerMove}
                         onPointerUp={handlePointerUp}
                         onPointerLeave={handlePointerUp}
-                        onWheel={handleWheel}
                     >
                         <div className="w-full h-full flex items-center justify-center select-none">
                             <Image
@@ -201,8 +212,9 @@ export default function HubOverlays({
                                 alt="Academic Calendar 2026-2027 (Zoomed)"
                                 width={1600}
                                 height={2000}
-                                className="object-contain max-w-full max-h-full pointer-events-none"
-                                quality={95}
+                                className="pointer-events-none max-h-full max-w-full object-contain will-change-transform"
+                                style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
+                                quality={78}
                                 draggable={false}
                             />
                         </div>

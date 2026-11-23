@@ -18,6 +18,12 @@ function assertPublicCache(route) {
 }
 
 const sensitiveApiRoutes = [
+  'app/api/admin/transparency/route.ts',
+  'app/api/admin/transparency/feedback/route.ts',
+  'app/api/admin/transparency/intake/route.ts',
+  'app/api/admin/transparency/pdf/route.ts',
+  'app/api/transparency/feedback/route.ts',
+  'app/api/transparency/feedback/mine/route.ts',
   'app/api/debug-auth/route.ts',
   'app/api/admin/routes/route.ts',
   'app/api/admin/access/route.ts',
@@ -45,6 +51,9 @@ const sensitiveApiRoutes = [
   'app/api/hub/commute/submit/route.ts',
   'app/api/hub/commute/issue/route.ts',
   'app/api/hub/commute/vote/route.ts',
+  'app/api/hub/commute/live/route.ts',
+  'app/api/hub/commute/live/confirm/route.ts',
+  'app/api/admin/commute-live/route.ts',
   'app/api/hub/lost-found/route.ts',
   'app/api/hub/lost-found/[itemId]/comments/route.ts',
   'app/api/webhooks/make/route.ts',
@@ -68,6 +77,7 @@ const intentionallyPublicCachedRoutes = [
   'app/api/directory/logos/[fileId]/route.ts',
   'app/api/hub/guides/preview/[fileId]/route.ts',
   'app/api/hub/lost-found/media/[attachmentId]/route.ts',
+  'app/api/hub/commute/live/route.ts',
 ];
 
 intentionallyPublicCachedRoutes.forEach(assertPublicCache);

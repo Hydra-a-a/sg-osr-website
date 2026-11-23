@@ -7,8 +7,8 @@ import { useEffect, useState, useRef } from 'react';
 import { NoncedStyle } from '@/components/CspNonceProvider';
 import { clearDraft, getOrCreateIdempotencyKey, readDraft, resetIdempotencyKey, writeDraft } from '@/lib/draft-storage';
 import {
-    Lightbulb, ArrowLeft, FileText, CheckCircle,
-    Users, Target, Calendar, Send, ShieldCheck, UploadCloud, X, AlertCircle, ArrowRight, ChevronDown, Search
+    ArrowLeft, FileText, CheckCircle,
+    Users, Send, UploadCloud, AlertCircle, ArrowRight, ChevronDown, Search
 } from 'lucide-react';
 
 
@@ -222,72 +222,47 @@ export default function ProposalsPage() {
         <div className={`services-shell relative overflow-hidden`}>
             <div className="services-noise" aria-hidden="true" />
 
-            <section className="relative z-10 pt-20 pb-10 md:pt-28 md:pb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-                {/* Back Link */}
-                <Link
-                    href="/services"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-white transition-colors mb-10 bg-white/5 hover:bg-white/10 px-4 py-2 rounded-full border border-white/5 backdrop-blur-sm"
-                >
-                    <ArrowLeft size={16} /> Back to Services
-                </Link>
-
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                    <div className="max-w-2xl">
-                        <span className="services-eyebrow inline-flex items-center gap-2 px-4 py-1.5 rounded-full shadow-sm mb-4">
-                            <Lightbulb size={14} className="text-amber-400" />
-                            Program Pipeline
-                        </span>
-                        <h1 className={`services-display mt-3`}>
-                            Project <span className="services-display-accent">Proposals</span>
+            <section className="relative z-10 mx-auto max-w-7xl px-4 pb-4 pt-6 sm:px-6 lg:px-8">
+                <header className="mb-6 flex flex-col gap-4 border-b border-white/10 pb-4 md:flex-row md:items-end md:justify-between">
+                    <div>
+                        <h1 className="text-[28px] font-bold leading-tight tracking-tight text-white md:text-[32px]">
+                            Project Proposals
                         </h1>
-                        <p className="services-lead mt-5 max-w-2xl text-slate-200">
-                            Submit program and project proposals for the Student Council&apos;s consideration. For Student Leaders and Officers.
+                        <p className="mt-1 text-sm text-slate-200">
+                            Submit a project proposal for Student Council review.
                         </p>
                     </div>
 
                     <Link
                         href="/services/proposals/track"
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-400/20 bg-amber-400/10 px-5 py-3 text-sm font-semibold text-amber-100 hover:bg-amber-400/15 transition-colors shadow-lg shadow-amber-500/10"
+                        className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-amber-400/20 bg-amber-400/10 px-4 text-sm font-semibold text-amber-100 transition-colors hover:bg-amber-400/15 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
                     >
                         <Search size={16} />
                         Track Submitted Proposals
                     </Link>
-                </div>
+                </header>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,0.85fr)]">
                     {/* Submission Form */}
-                    <div className="lg:col-span-2">
+                    <div className="min-w-0">
                         <motion.div
                             initial={{ opacity: 0, y: 16 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.35, ease: "easeOut" }}
-                            className="services-command-deck p-6 md:p-10"
+                            className="services-command-deck p-5 md:p-6"
                         >
-                            <div className="flex items-center gap-4 mb-8 pb-6 border-b border-white/10">
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-600/5 flex justify-center items-center border border-blue-500/20">
-                                    <FileText className="text-blue-400" size={24} />
-                                </div>
-                                <div>
-                                    <h2 className={`text-xl md:text-2xl font-semibold text-white`}>Official Proposal Form</h2>
-                                    <p className="text-sm text-slate-400">Complete standard fields below</p>
-                                </div>
-                            </div>
-
                             {error && (
                                 <motion.div 
                                     initial={{ opacity: 0, height: 0 }} 
                                     animate={{ opacity: 1, height: 'auto' }} 
-                                    className="mb-8 p-4 rounded-xl bg-red-500/10 border border-red-500/20 flex items-start gap-3"
+                                    className="mb-5 flex items-start gap-3 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3"
                                 >
                                     <AlertCircle className="text-red-400 mt-0.5 flex-shrink-0" size={18} />
                                     <p className="text-sm text-red-200">{error}</p>
                                 </motion.div>
                             )}
 
-                            <p className="mb-6 rounded-lg border border-sky-400/15 bg-sky-400/5 px-4 py-3 text-xs leading-5 text-sky-100/80">
-                                Draft text stays in this browser tab for up to two hours. The attachment and tracking credentials are never saved.
-                            </p>
-                            <form onSubmit={handleSubmit} className="space-y-8">
+                            <form onSubmit={handleSubmit} className="space-y-5">
                                 <div>
                                     <label htmlFor="title" className="block text-sm font-semibold text-slate-200 mb-2">Project Title</label>
                                     <input
@@ -296,7 +271,7 @@ export default function ProposalsPage() {
                                         value={title}
                                         onChange={(e) => setTitle(e.target.value)}
                                         placeholder="e.g. Annual Student Leadership Seminar"
-                                        className="w-full px-5 py-4 rounded-xl border border-white/10 bg-black/20 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/50 transition-all font-medium"
+                                        className="h-10 w-full rounded-lg border border-white/10 bg-black/20 px-3 text-sm font-medium text-white placeholder-slate-500 transition-colors focus:border-blue-500/50 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                                         required
                                     />
                                 </div>
@@ -308,28 +283,29 @@ export default function ProposalsPage() {
                                             id="projectType"
                                             value={projectType}
                                             onChange={(e) => setProjectType(e.target.value)}
-                                            className="w-full px-5 py-4 rounded-xl border border-white/10 bg-black/20 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/50 transition-all font-medium appearance-none"
+                                            className="h-10 w-full appearance-none rounded-lg border border-white/10 bg-black/20 px-3 pr-10 text-sm font-medium text-white transition-colors focus:border-blue-500/50 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                                             required
                                         >
                                             <option value="" disabled className="bg-slate-800">Select Project Type...</option>
                                             <option value="Academic" className="bg-slate-800">Academic</option>
                                             <option value="Non-Academic" className="bg-slate-800">Non-Academic</option>
                                         </select>
-                                        <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none text-slate-400">
-                                            <ChevronDown size={20} />
+                                        <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
+                                            <ChevronDown size={16} />
                                         </div>
                                     </div>
                                 </div>
 
-                                <div>
-                                    <label className="block text-sm font-semibold text-slate-200 mb-3">Project Category (UN SDGs)</label>
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto p-4 rounded-xl border border-white/10 bg-black/20 classic-scrollbar">
+                                <fieldset>
+                                    <legend className="text-sm font-semibold text-slate-200">Project Category (UN SDGs)</legend>
+                                    <p className={`mt-1 text-xs ${categories.length === 0 ? 'font-medium text-amber-400/80' : 'text-slate-400'}`}>Select at least one SDG</p>
+                                    <div className="classic-scrollbar mt-2 grid max-h-56 grid-cols-1 gap-x-3 gap-y-1 overflow-y-auto rounded-lg border border-white/10 bg-black/20 p-2 sm:grid-cols-2">
                                         {UN_SDGS.map(sdg => (
-                                            <label key={sdg} className="flex items-start gap-3 cursor-pointer group p-2 rounded-lg hover:bg-white/5 transition-colors">
-                                                <div className="relative flex items-center justify-center mt-0.5 shrink-0">
+                                            <label key={sdg} className="group flex cursor-pointer items-start gap-2 rounded-md p-1.5 transition-colors hover:bg-white/5">
+                                                <div className="relative mt-0.5 flex shrink-0 items-center justify-center">
                                                     <input
                                                         type="checkbox" 
-                                                        className="peer appearance-none w-5 h-5 border-2 border-white/20 rounded bg-white/5 checked:bg-blue-500 checked:border-blue-500 transition-all cursor-pointer"
+                                                        className="peer h-4 w-4 cursor-pointer appearance-none rounded border border-white/20 bg-white/5 transition-colors checked:border-blue-500 checked:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                                                         checked={categories.includes(sdg)}
                                                         onChange={(e) => {
                                                             if (e.target.checked) {
@@ -339,20 +315,15 @@ export default function ProposalsPage() {
                                                             }
                                                         }}
                                                     />
-                                                    <CheckCircle size={14} className="absolute text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+                                                    <CheckCircle size={11} className="pointer-events-none absolute text-white opacity-0 transition-opacity peer-checked:opacity-100" />
                                                 </div>
-                                                <span className="text-sm text-slate-300 group-hover:text-white transition-colors leading-snug pt-0.5">      
+                                                <span className="pt-0.5 text-xs leading-snug text-slate-300 transition-colors group-hover:text-white">
                                                     {sdg}
                                                 </span>
                                             </label>
                                         ))}
                                     </div>
-                                    {categories.length === 0 && (       
-                                        <p className="text-xs text-amber-400/80 mt-3 font-medium flex items-center gap-1.5">
-                                            <AlertCircle size={12}/> Select at least one Sustainable Development Goal.
-                                        </p>
-                                    )}
-                                </div>
+                                </fieldset>
 
                                 <div>
                                     <label htmlFor="description" className="block text-sm font-semibold text-slate-200 mb-2">Executive Summary</label>
@@ -361,8 +332,8 @@ export default function ProposalsPage() {
                                         value={description}
                                         onChange={(e) => setDescription(e.target.value)}
                                         placeholder="Provide a brief, comprehensive summary of the project goals, target audience, and expected impact..."
-                                        rows={5}
-                                        className="w-full px-5 py-4 rounded-xl border border-white/10 bg-black/20 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/50 transition-all font-medium resize-none"
+                                        rows={4}
+                                        className="w-full resize-y rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 text-sm font-medium text-white placeholder-slate-500 transition-colors focus:border-blue-500/50 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                                         required
                                     />
                                 </div>
@@ -371,7 +342,7 @@ export default function ProposalsPage() {
                                     <label className="block text-sm font-semibold text-slate-200 mb-2">Upload Proposal Document (PDF)</label>
                                     <div
                                         onClick={() => fileInputRef.current?.click()}
-                                        className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${
+                                        className={`flex min-h-14 cursor-pointer items-center justify-between gap-3 rounded-lg border border-dashed px-3 py-2.5 transition-colors ${
                                             file ? 'border-blue-500/50 bg-blue-500/5' : 'border-white/10 bg-black/20 hover:border-white/20 hover:bg-white/5'
                                         }`}
                                     >
@@ -382,51 +353,52 @@ export default function ProposalsPage() {
                                             accept="application/pdf"
                                             className="hidden"
                                         />
-                                        <div className="flex flex-col items-center gap-3">
+                                        <div className="flex min-w-0 items-center gap-3 text-left">
                                             {file ? (
                                                 <>
-                                                    <div className="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center">
-                                                        <FileText size={24} />
+                                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-blue-500/20 text-blue-400">
+                                                        <FileText size={18} />
                                                     </div>
-                                                    <div>
-                                                        <p className="text-sm font-medium text-blue-300">{file.name}</p>
-                                                        <p className="text-xs text-blue-400/60 mt-1">{(file.size / (1024 * 1024)).toFixed(2)} MB</p>
+                                                    <div className="min-w-0">
+                                                        <p className="truncate text-sm font-medium text-blue-300">{file.name}</p>
+                                                        <p className="mt-0.5 text-xs text-blue-400/60">{(file.size / (1024 * 1024)).toFixed(2)} MB</p>
                                                     </div>
-                                                    <button
-                                                        type="button"
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            setFile(null);
-                                                            if (fileInputRef.current) fileInputRef.current.value = '';
-                                                        }}
-                                                        className="text-xs text-red-400 hover:text-red-300 font-medium px-3 py-1.5 rounded-full bg-red-500/10 hover:bg-red-500/20 transition-colors mt-2"
-                                                    >
-                                                        Remove File
-                                                    </button>
                                                 </>
                                             ) : (
                                                 <>
-                                                    <div className="w-12 h-12 rounded-full bg-white/5 text-slate-400 flex items-center justify-center group-hover:bg-white/10 transition-colors">
-                                                        <UploadCloud size={24} />
+                                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white/5 text-slate-400">
+                                                        <UploadCloud size={18} />
                                                     </div>
                                                     <div>
-                                                        <p className="text-sm font-medium text-slate-200">Click to select or drag and drop</p>
-                                                        <p className="text-xs text-slate-500 mt-1">PDF format only. Maximum 10MB.</p>
+                                                        <p className="text-sm font-medium text-slate-200">Select a proposal PDF</p>
+                                                        <p className="mt-0.5 text-xs text-slate-500">PDF only, up to 10MB</p>
                                                     </div>
                                                 </>
                                             )}
                                         </div>
+                                        {file ? <button
+                                            type="button"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                setFile(null);
+                                                if (fileInputRef.current) fileInputRef.current.value = '';
+                                            }}
+                                            className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-red-400 transition-colors hover:bg-red-500/10 hover:text-red-300 focus:outline-none focus:ring-2 focus:ring-red-400/40"
+                                        >
+                                            Remove
+                                        </button> : null}
                                     </div>
                                 </div>
 
-                                <div className="pt-4">
+                                <div className="flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                                    <p className="max-w-md text-xs leading-5 text-slate-400">Drafts auto-save locally in this tab for 2 hours. Attachments and tracking credentials are not saved.</p>
                                     <button
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className={`w-full py-4 px-6 rounded-xl font-semibold text-white flex justify-center items-center gap-3 shadow-lg shadow-blue-500/20 transition-all ${
+                                        className={`inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-6 py-2.5 text-sm font-semibold text-white transition-colors ${
                                             isSubmitting 
                                                 ? 'bg-blue-600/50 cursor-not-allowed border border-blue-500/20' 
-                                                : 'bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 border border-blue-400/20 transform hover:-translate-y-0.5'
+                                                : 'border border-blue-400/20 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/50'
                                         }`}
                                     >
                                         {isSubmitting ? (
@@ -446,64 +418,35 @@ export default function ProposalsPage() {
                         </motion.div>
                     </div>
 
-                    {/* Sidebar Information */}
-                    <div className="lg:col-span-1 space-y-6">
+                    <aside className="space-y-4" aria-label="Proposal guidance">
                         <motion.div
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.35, delay: 0.1 }}
-                            className="services-process-rail p-6 md:p-8"
+                            className="services-process-rail p-5 md:p-6"
                         >
-                            <h3 className={`text-xl font-semibold text-white mb-6 flex items-center gap-2 border-b border-white/10 pb-4`}>
-                                <Users size={20} className="text-blue-400" /> Guidance
-                            </h3>
-                            <div className="space-y-6 text-sm text-slate-300 relative">
-                                <div className="flex gap-4">
-                                    <div className="w-8 h-8 rounded-full bg-blue-500/10 border border-blue-500/20 flex flex-shrink-0 items-center justify-center text-blue-400 font-bold">1</div>
-                                    <div>
-                                        <p className="font-semibold text-white mb-1">Verify Alignment</p>
-                                        <p className="text-slate-400 leading-relaxed">Ensure the proposal aligns directly with one or more UN Sustainable Development Goals as per university mandate.</p>
-                                    </div>
-                                </div>
-                                <div className="flex gap-4">
-                                    <div className="w-8 h-8 rounded-full bg-blue-500/10 border border-blue-500/20 flex flex-shrink-0 items-center justify-center text-blue-400 font-bold">2</div>
-                                    <div>
-                                        <p className="font-semibold text-white mb-1">Clear Executives</p>
-                                        <p className="text-slate-400 leading-relaxed">Executive Summaries must be concise. Committees review this first before opening the attached document.</p>
-                                    </div>
-                                </div>
-                                <div className="flex gap-4">
-                                    <div className="w-8 h-8 rounded-full bg-blue-500/10 border border-blue-500/20 flex flex-shrink-0 items-center justify-center text-blue-400 font-bold">3</div>
-                                    <div>
-                                        <p className="font-semibold text-white mb-1">PDF Integrity</p>
-                                        <p className="text-slate-400 leading-relaxed">Documents must be properly formatted as PDFs with official council letterheads and signatures embedded where necessary.</p>
-                                    </div>
-                                </div>
-                                <div className="absolute top-2 bottom-6 left-4 w-px bg-gradient-to-b from-blue-500/20 via-blue-500/10 to-transparent -z-10" />
-                            </div>
+                            <h2 className="flex items-center gap-2 border-b border-white/10 pb-3 text-base font-semibold text-white">
+                                <Users size={18} className="text-blue-400" /> Before you submit
+                            </h2>
+                            <ol className="divide-y divide-white/10 text-sm">
+                                <li className="py-3 first:pt-4">
+                                    <p className="font-semibold text-white">SDG alignment</p>
+                                    <p className="mt-1 leading-5 text-slate-400">Choose one or more goals your project directly supports.</p>
+                                </li>
+                                <li className="py-3">
+                                    <p className="font-semibold text-white">Executive summary</p>
+                                    <p className="mt-1 leading-5 text-slate-400">State the scope, audience, and intended impact clearly.</p>
+                                </li>
+                                <li className="pb-0 pt-3">
+                                    <p className="font-semibold text-white">PDF document</p>
+                                    <p className="mt-1 leading-5 text-slate-400">Include required letterhead and signatures in one complete PDF.</p>
+                                </li>
+                            </ol>
                         </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.35, delay: 0.2 }}
-                            className="services-security-callout p-6 md:p-8 relative overflow-hidden"
-                        >
-                            <div className="absolute top-0 right-0 p-4 opacity-10">
-                                <Target size={100} />
-                            </div>
-                            <h3 className={`text-xl font-semibold text-amber-400 mb-3 flex items-center gap-2 relative z-10`}>
-                                Security Notice
-                            </h3>
-                            <p className="text-sm text-amber-200/80 leading-relaxed relative z-10">
-                                All program proposals are logged and digitally stamped with submitting user credentials. Submissions undergo a rigorous review before proceeding to the Officer&apos;s Deck.
-                            </p>
-                        </motion.div>
-                    </div>
+                    </aside>
                 </div>
             </section>
 
-            {/* Same injected styles as earlier but with adjusted background gradient for this specific page */}
             <NoncedStyle css={getStyles()} />
         </div>
     );
@@ -557,31 +500,6 @@ function getStyles() {
             z-index: 2;
         }
 
-        .services-eyebrow {
-            background: rgba(251, 191, 36, 0.1);
-            border: 1px solid rgba(251, 191, 36, 0.2);
-            color: #fbd38d;
-            font-size: 0.8rem;
-            font-weight: 600;
-            backdrop-filter: blur(8px);
-        }
-
-        .services-display {
-                    font-size: clamp(2.2rem, 5vw, 4.2rem);
-                    line-height: 1.1;
-                    color: #ffffff;
-                    max-width: 20ch;
-                    text-wrap: pretty;
-                    font-weight: 700;
-                }
-
-        .services-display-accent {
-            color: transparent;
-            background: linear-gradient(135deg, #fbd38d 0%, #d97706 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
         .services-card {
             position: relative;
             border-radius: 1.5rem;
@@ -631,15 +549,6 @@ function getStyles() {
             box-shadow: 0 16px 36px -30px rgba(15, 23, 42, 0.9);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-        }
-
-        .services-security-callout {
-            border-radius: 1.25rem;
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            background:
-                radial-gradient(120% 140% at 100% 0%, rgba(251, 191, 36, 0.16) 0%, transparent 50%),
-                linear-gradient(145deg, rgba(55, 30, 8, 0.6), rgba(18, 20, 32, 0.78));
-            box-shadow: 0 18px 40px -30px rgba(146, 64, 14, 0.8);
         }
     `;
 }

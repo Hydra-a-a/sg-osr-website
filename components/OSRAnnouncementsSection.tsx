@@ -26,7 +26,13 @@ export default function OSRAnnouncementsSection({ slides, compact = false }: Pro
                     )}
                 </div>
                 <div className="ssc-announcements-body">
-                    <SlideParser slides={compact ? slides.slice(0, 3) : slides} variant="dark" layout="horizontal" />
+                    <SlideParser
+                        slides={compact ? slides.slice(0, 3) : slides}
+                        variant="dark"
+                        layout="horizontal"
+                        truncateAnnouncementCopy
+                        readMoreHref="/student-government/osr#osr-announcements"
+                    />
                 </div>
             </div>
         </section>

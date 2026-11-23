@@ -188,7 +188,7 @@ export default function AdminUsersPage() {
             label: 'Role',
             sortable: true,
             getValue: (user) => user.role,
-            render: (user) => <span className="inline-flex border border-sky-300/20 bg-sky-300/10 px-2 py-1 text-xs font-semibold text-sky-100">{roleLabel(user.role)}</span>,
+            render: (user) => <span className="inline-flex rounded-sm border border-white/10 bg-white/5 px-2 py-1 text-xs font-semibold text-slate-200">{roleLabel(user.role)}</span>,
         },
         {
             key: 'state',
@@ -209,7 +209,7 @@ export default function AdminUsersPage() {
             key: 'actions',
             label: 'Actions',
             getValue: () => '',
-            render: (user) => <div className="flex justify-end gap-2" onClick={(event) => event.stopPropagation()}><button type="button" onClick={() => beginEdit(user)} className="inline-flex min-h-10 items-center gap-1.5 border border-white/10 bg-white/5 px-3 text-xs font-semibold text-slate-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"><Pencil size={14} />Edit</button><button type="button" onClick={() => void toggleAccess(user)} disabled={savingEmail === user.email} title={user.accessEnabled ? 'Revoke access' : 'Restore access'} aria-label={`${user.accessEnabled ? 'Revoke' : 'Restore'} access for ${user.email}`} className={`inline-flex min-h-10 items-center justify-center border px-3 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 disabled:cursor-not-allowed disabled:opacity-60 ${user.accessEnabled ? 'border-red-300/20 bg-red-300/10 text-red-100 hover:bg-red-300/20' : 'border-emerald-300/20 bg-emerald-300/10 text-emerald-100 hover:bg-emerald-300/20'}`}>{savingEmail === user.email ? <Loader2 size={14} className="animate-spin" /> : user.accessEnabled ? <ShieldOff size={14} /> : <ShieldCheck size={14} />}</button></div>,
+            render: (user) => <div className="flex justify-end gap-2" onClick={(event) => event.stopPropagation()}><button type="button" onClick={() => beginEdit(user)} className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-3 text-xs font-semibold text-slate-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"><Pencil size={14} />Edit</button><button type="button" onClick={() => void toggleAccess(user)} disabled={savingEmail === user.email} title={user.accessEnabled ? 'Revoke access' : 'Restore access'} aria-label={`${user.accessEnabled ? 'Revoke' : 'Restore'} access for ${user.email}`} className={`inline-flex min-h-10 items-center justify-center rounded-md border px-3 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 disabled:cursor-not-allowed disabled:opacity-60 ${user.accessEnabled ? 'border-red-300/20 bg-red-300/10 text-red-100 hover:bg-red-300/20' : 'border-emerald-300/20 bg-emerald-300/10 text-emerald-100 hover:bg-emerald-300/20'}`}>{savingEmail === user.email ? <Loader2 size={14} className="animate-spin" /> : user.accessEnabled ? <ShieldOff size={14} /> : <ShieldCheck size={14} />}</button></div>,
         },
     ];
 
@@ -272,7 +272,7 @@ export default function AdminUsersPage() {
                                     onClick={beginNewGrant}
                                     title="Start a new grant"
                                     aria-label="Start a new grant"
-                                    className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                                    className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
                                 >
                                     <X size={16} />
                                 </button>
@@ -288,7 +288,7 @@ export default function AdminUsersPage() {
                                     disabled={Boolean(editingEmail)}
                                     onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
                                     placeholder="name@rtu.edu.ph"
-                                    className="mt-2 min-h-11 w-full border border-white/10 bg-black/20 px-3 text-white outline-none placeholder:text-slate-500 focus:border-sky-300/50 focus:ring-2 focus:ring-sky-400/20 disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="mt-2 min-h-11 w-full rounded-md border border-white/10 bg-slate-950/40 px-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/15 disabled:cursor-not-allowed disabled:opacity-60"
                                 />
                             </label>
                             <label className="block text-sm font-medium text-slate-200">
@@ -297,7 +297,7 @@ export default function AdminUsersPage() {
                                     value={form.name}
                                     onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
                                     placeholder="Optional"
-                                    className="mt-2 min-h-11 w-full border border-white/10 bg-black/20 px-3 text-white outline-none placeholder:text-slate-500 focus:border-sky-300/50 focus:ring-2 focus:ring-sky-400/20"
+                                    className="mt-2 min-h-11 w-full rounded-md border border-white/10 bg-slate-950/40 px-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/15"
                                 />
                             </label>
                             <label className="block text-sm font-medium text-slate-200">
@@ -306,7 +306,7 @@ export default function AdminUsersPage() {
                                     value={form.council}
                                     onChange={(event) => setForm((current) => ({ ...current, council: event.target.value }))}
                                     placeholder="Optional"
-                                    className="mt-2 min-h-11 w-full border border-white/10 bg-black/20 px-3 text-white outline-none placeholder:text-slate-500 focus:border-sky-300/50 focus:ring-2 focus:ring-sky-400/20"
+                                    className="mt-2 min-h-11 w-full rounded-md border border-white/10 bg-slate-950/40 px-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/15"
                                 />
                             </label>
                             <label className="block text-sm font-medium text-slate-200">
@@ -314,30 +314,30 @@ export default function AdminUsersPage() {
                                 <select
                                     value={form.role}
                                     onChange={(event) => setForm((current) => ({ ...current, role: event.target.value as PortalRole }))}
-                                    className="mt-2 min-h-11 w-full border border-white/10 bg-slate-900 px-3 text-white outline-none focus:border-sky-300/50 focus:ring-2 focus:ring-sky-400/20"
+                                    className="mt-2 min-h-11 w-full rounded-md border border-white/10 bg-slate-950/40 px-3 text-white outline-none focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/15"
                                 >
                                     <option value="student">Student</option>
                                     <option value="leader">Leader</option>
                                     <option value="officer">Officer</option>
                                 </select>
                             </label>
-                            <label className="flex min-h-11 items-center gap-3 border border-white/10 bg-black/20 px-3 text-sm font-medium text-slate-200">
+                            <label className="flex min-h-11 items-center gap-3 rounded-md border border-white/10 bg-slate-950/40 px-3 text-sm font-medium text-slate-200">
                                 <input
                                     type="checkbox"
                                     checked={form.accessEnabled}
                                     onChange={(event) => setForm((current) => ({ ...current, accessEnabled: event.target.checked }))}
-                                    className="size-4 accent-sky-400"
+                                    className="size-4 accent-amber-300"
                                 />
                                 Access enabled
                             </label>
 
-                            {formError && <p className="border border-red-300/25 bg-red-300/10 px-3 py-2 text-sm text-red-100" role="alert">{formError}</p>}
-                            {feedback && <p className="border border-emerald-300/25 bg-emerald-300/10 px-3 py-2 text-sm text-emerald-100" role="status">{feedback}</p>}
+                            {formError && <p className="rounded-md border border-red-300/25 bg-red-300/10 px-3 py-2 text-sm text-red-100" role="alert">{formError}</p>}
+                            {feedback && <p className="rounded-md border border-emerald-300/25 bg-emerald-300/10 px-3 py-2 text-sm text-emerald-100" role="status">{feedback}</p>}
 
                             <button
                                 type="submit"
                                 disabled={saving || !form.email.trim()}
-                                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-sky-300 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-sky-200 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-amber-100/50 bg-amber-200 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                             >
                                 {saving ? <Loader2 size={16} className="animate-spin" /> : editingEmail ? <Check size={16} /> : <UserPlus size={16} />}
                                 {saving ? 'Saving...' : editingEmail ? 'Save access' : 'Grant access'}

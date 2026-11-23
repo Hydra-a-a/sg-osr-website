@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { SlideData, PageElement } from '../lib/google';
 import { extractYouTubeId, extractDriveFileId } from '../lib/smartLinks';
 import { sanitizeRichText } from '../lib/security';
@@ -10,11 +11,63 @@ interface SlideParserProps {
     slides: SlideData[];
     variant?: 'light' | 'dark';
     layout?: 'vertical' | 'horizontal';
+    truncateAnnouncementCopy?: boolean;
+    readMoreHref?: string;
 }
 
-export default function SlideParser({ slides, variant = 'light', layout = 'vertical' }: SlideParserProps) {
+function SlideImage({ src }: { src: string }) {
+    const [isLoaded, setIsLoaded] = useState(false);
+
+    useEffect(() => {
+        let isCurrent = true;
+        const image = new window.Image();
+
+        image.onload = () => {
+            if (isCurrent) setIsLoaded(true);
+        };
+        image.onerror = () => {
+            if (isCurrent) setIsLoaded(false);
+        };
+        image.src = src;
+
+        return () => {
+            isCurrent = false;
+        };
+    }, [src]);
+
+    if (!isLoaded) {
+        return null;
+    }
+
+    return (
+        <div className="slide-media-wrap w-full rounded-xl overflow-hidden mb-6 shadow-md">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+                src={src}
+                alt="Slide Image"
+                className="slide-media-image w-full h-auto block"
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onError={(event) => {
+                    event.currentTarget.style.display = 'none';
+                    setIsLoaded(false);
+                }}
+            />
+        </div>
+    );
+}
+
+export default function SlideParser({
+    slides,
+    variant = 'light',
+    layout = 'vertical',
+    truncateAnnouncementCopy = false,
+    readMoreHref,
+}: SlideParserProps) {
     const dark = variant === 'dark';
     const horizontal = layout === 'horizontal';
+    const announcementCards = dark && horizontal && truncateAnnouncementCopy;
     const rowRef = useRef<HTMLDivElement>(null);
 
     const scrollRow = (direction: 'prev' | 'next') => {
@@ -28,19 +81,11 @@ export default function SlideParser({ slides, variant = 'light', layout = 'verti
 
     // huge switch statement disguised as ifs because i gave up on typescript
     const renderElement = (el: PageElement, index: number) => {
-        if (el.image?.contentUrl) {
+        const imageUrl = el.image?.contentUrl?.trim();
+
+        if (imageUrl) {
             return (
-                <div key={`img-${index}`} className="slide-media-wrap w-full rounded-xl overflow-hidden mb-6 shadow-md">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                        src={el.image.contentUrl}
-                        alt="Slide Image"
-                        className="slide-media-image w-full h-auto block"
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                    />
-                </div>
+                <SlideImage key={`img-${index}`} src={imageUrl} />
             );
         }
 
@@ -129,7 +174,7 @@ export default function SlideParser({ slides, variant = 'light', layout = 'verti
                 return (
                     <p
                         key={`txt-${index}-${pIndex}`}
-                        className={`text-lg leading-relaxed mb-4 break-words ${dark ? 'text-slate-200' : 'text-gray-800'}`}
+                        className={`text-lg leading-relaxed mb-4 break-words ${dark ? 'text-slate-200' : 'text-gray-800'} ${announcementCards ? 'line-clamp-6' : ''}`}
                         dangerouslySetInnerHTML={{ __html: sanitizeRichText(cleanText) }}
                     />
                 );
@@ -185,11 +230,19 @@ export default function SlideParser({ slides, variant = 'light', layout = 'verti
                         key={slide.objectId || sIndex}
                         className={
                             dark
-                                ? `osr-announcement-card p-6 md:p-8 rounded-2xl flex flex-col gap-2 ${horizontal ? 'slide-row-card' : ''}`
+                                ? `osr-announcement-card p-6 md:p-8 rounded-2xl flex flex-col gap-2 ${horizontal ? 'slide-row-card' : ''} ${announcementCards ? 'h-full' : ''}`
                                 : `bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-gray-100 flex flex-col gap-2 ${horizontal ? 'slide-row-card' : ''}`
                         }
                     >
                         {slide.pageElements?.map((el, elIndex) => renderElement(el, elIndex))}
+                        {announcementCards && readMoreHref ? (
+                            <Link
+                                href={readMoreHref}
+                                className="mt-auto pt-4 text-sm font-medium text-slate-400 no-underline transition-colors hover:text-amber-400"
+                            >
+                                Read more <span aria-hidden="true">→</span>
+                            </Link>
+                        ) : null}
                     </article>
                 );
                 })}

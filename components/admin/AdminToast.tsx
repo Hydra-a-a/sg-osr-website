@@ -48,7 +48,7 @@ function AdminToastItem({ toast, onDismiss }: { toast: AdminToastMessage; onDism
     return (
         <div
             role={tone === 'danger' ? 'alert' : 'status'}
-            className={`pointer-events-auto border bg-[#111f34] p-4 shadow-2xl ${toneStyles[tone].border}`}
+            className={`pointer-events-auto rounded-md border bg-[#141f30] p-4 shadow-[0_12px_24px_rgba(0,0,0,0.24)] ${toneStyles[tone].border}`}
         >
             <div className="flex items-start gap-3">
                 <Icon size={18} className={`mt-0.5 shrink-0 ${toneStyles[tone].icon}`} aria-hidden="true" />

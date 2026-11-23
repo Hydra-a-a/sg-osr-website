@@ -1410,6 +1410,7 @@ h3 {
 }
 
 .portal-nav-shell {
+  isolation: isolate;
   background: linear-gradient(180deg, rgba(14, 31, 52, 0.88), rgba(10, 23, 39, 0.74));
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 20px 50px -32px rgba(3, 10, 22, 0.92);
@@ -1599,6 +1600,7 @@ h3 {
 }
 
 .portal-dropdown {
+  isolation: isolate;
   background: linear-gradient(180deg, rgba(14, 31, 52, 0.96), rgba(10, 23, 39, 0.96));
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 30px 70px -34px rgba(3, 10, 22, 0.92);
@@ -1615,11 +1617,26 @@ h3 {
 
 .portal-account-menu {
   border-radius: 0.75rem;
+  border-top-color: rgba(247, 217, 150, 0.28);
+  box-shadow: 0 22px 48px -30px rgba(3, 10, 22, 0.94);
 }
 
-.portal-account-menu-open {
-  animation: portal-menu-in 160ms ease-out both;
+.portal-account-menu-transition {
+  backface-visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -0.5rem, 0) scale(0.98);
   transform-origin: top right;
+  visibility: hidden;
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 180ms;
+}
+
+.portal-account-menu-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .portal-mobile-panel-open {
@@ -1628,11 +1645,6 @@ h3 {
 
 .portal-mobile-scrim {
   animation: portal-scrim-in 160ms ease-out both;
-}
-
-@keyframes portal-menu-in {
-  from { opacity: 0; transform: translateY(-0.5rem) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes portal-mobile-panel-in {
@@ -1646,10 +1658,14 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portal-account-menu-open,
+  .portal-account-menu-transition,
   .portal-mobile-panel-open,
   .portal-mobile-scrim {
     animation: none;
+  }
+
+  .portal-account-menu-transition {
+    transition: none !important;
   }
 }
 

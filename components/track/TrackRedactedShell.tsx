@@ -10,26 +10,17 @@ interface TrackRedactedShellProps {
 
 export function TrackRedactedShell({ ticketId, status, submittedAtLabel }: TrackRedactedShellProps) {
     return (
-        <section className="rounded-3xl border border-amber-300/25 bg-[linear-gradient(145deg,rgba(69,54,26,0.34),rgba(11,20,34,0.68))] shadow-[0_20px_50px_rgba(4,10,22,0.2)] p-6">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="max-w-2xl">
-                    <h3 className="text-xl font-semibold tracking-tight text-white">Privacy-protected ticket</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300">This ticket is privacy protected. Status is visible; narrative, attachments, discussion, and sensitive metadata require owner verification.</p>
+        <section className="mt-4 border-t border-white/10 pt-4" aria-labelledby="privacy-protected-ticket-title">
+            <div className="flex items-start gap-3">
+                <LockKeyhole size={17} className="mt-0.5 shrink-0 text-amber-200" />
+                <div className="min-w-0">
+                    <h3 id="privacy-protected-ticket-title" className="text-sm font-semibold text-white">Privacy protected ticket</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-300">Status is visible; narrative, attachments, discussion, and sensitive metadata require owner verification.</p>
+                    <p className="mt-2 text-xs text-slate-400">
+                        <span className="font-mono text-slate-300">{ticketId}</span> · {status} · Submitted {submittedAtLabel}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-300">Sign in with the filing account or reopen the ticket with the confirmation access token.</p>
                 </div>
-
-                <div className="rounded-xl border border-amber-300/20 bg-black/10 px-4 py-3 text-sm text-slate-300">
-                    <div className="inline-flex items-center gap-2 font-mono font-semibold text-white">
-                        <LockKeyhole size={14} />
-                        {ticketId}
-                    </div>
-                    <p className="mt-2">Status: <span className="font-semibold">{status}</span></p>
-                    <p className="mt-1">Submitted: <span className="font-medium">{submittedAtLabel}</span></p>
-                </div>
-            </div>
-
-            <div className="mt-5 rounded-xl border border-white/10 bg-black/10 p-4">
-                <p className="text-sm font-semibold text-white">Access</p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">Sign in with the filing account or reopen the ticket with the confirmation access token.</p>
             </div>
         </section>
     );

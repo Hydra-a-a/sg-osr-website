@@ -36,6 +36,7 @@ for (const route of [
   '/services/grievance',
   '/services/proposals',
   '/transparency',
+  '/transparency/submit',
   '/hub',
   '/directory',
   '/student-government',
@@ -45,6 +46,12 @@ for (const route of [
     `audit script should include ${route} in route group coverage.`
   );
 }
+
+assert.match(
+  auditSource,
+  /AUDIT_TRANSPARENCY_SLUG[\s\S]*financial-statements/,
+  'audit script should include a real transparency detail route when a synthetic or preview slug is supplied.'
+);
 
 assert.match(
   auditSource,

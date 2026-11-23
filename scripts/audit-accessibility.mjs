@@ -11,6 +11,7 @@ const ROUTE_GROUPS = {
     '/services/grievance',
     '/services/proposals',
     '/transparency',
+    '/transparency/submit',
     '/hub',
     '/directory',
   ],
@@ -41,6 +42,7 @@ const ROUTE_GROUPS = {
     '/services/proposals/track',
     '/services/track',
     '/transparency',
+    '/transparency/submit',
     '/hub',
     '/hub/commute',
     '/hub/commute/contribute',
@@ -84,15 +86,15 @@ function normalizeRoute(route) {
 
 function parseAuditRoutes(env = process.env) {
   const rawRoutes = String(env.AUDIT_ROUTES || '').trim();
-  if (rawRoutes) {
-    return rawRoutes
+  const routes = rawRoutes
+    ? rawRoutes
       .split(',')
       .map(normalizeRoute)
-      .filter(Boolean);
-  }
-
-  const requestedGroup = String(env.AUDIT_ROUTE_GROUP || 'core').trim().toLowerCase();
-  return ROUTE_GROUPS[requestedGroup] || ROUTE_GROUPS.core;
+      .filter(Boolean)
+    : ROUTE_GROUPS[String(env.AUDIT_ROUTE_GROUP || 'core').trim().toLowerCase()] || ROUTE_GROUPS.core;
+  const slug = String(env.AUDIT_TRANSPARENCY_SLUG || '').trim();
+  const detail = slug ? `/transparency/financial-statements/${encodeURIComponent(slug)}` : '';
+  return detail && !routes.includes(detail) ? [...routes, detail] : routes;
 }
 
 function parseStrictMode(value = process.env.AUDIT_STRICT) {

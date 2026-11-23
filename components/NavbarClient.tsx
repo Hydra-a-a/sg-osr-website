@@ -245,6 +245,8 @@ export default function NavbarClient({ config, session }: { config: SiteConfig; 
                                     onClick={() => setProfileOpen((open) => !open)}
                                     className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/5 text-white transition-colors hover:border-[rgba(247,217,150,0.28)]"
                                     aria-label="User menu"
+                                    aria-expanded={profileOpen}
+                                    aria-controls="portal-account-menu"
                                 >
                                     {session.user.image ? (
                                         <Image
@@ -259,8 +261,11 @@ export default function NavbarClient({ config, session }: { config: SiteConfig; 
                                     )}
                                 </button>
 
-                                {profileOpen && (
-                                        <div className="portal-dropdown portal-account-menu portal-account-menu-open absolute right-0 mt-3 w-72 overflow-hidden">
+                                <div
+                                    id="portal-account-menu"
+                                    aria-hidden={!profileOpen}
+                                    className={`portal-dropdown portal-account-menu portal-account-menu-transition absolute right-0 mt-1 w-72 overflow-hidden ${profileOpen ? 'portal-account-menu-visible' : 'portal-account-menu-hidden'}`}
+                                >
                                             <div className="flex items-center gap-3 border-b border-white/8 bg-white/4 p-4">
                                                 {session.user.image ? (
                                                     <Image src={session.user.image} alt="" width={36} height={36} className="rounded-full" />
@@ -327,8 +332,7 @@ export default function NavbarClient({ config, session }: { config: SiteConfig; 
                                                     Sign Out
                                                 </button>
                                             </div>
-                                        </div>
-                                )}
+                                </div>
                             </div>
                         ) : (
                             <Link href="/login" className="portal-signin-btn ml-2 px-5 text-sm no-underline" onClick={() => setProfileOpen(false)}>

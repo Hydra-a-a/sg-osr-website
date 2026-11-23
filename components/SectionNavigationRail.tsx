@@ -22,26 +22,29 @@ export default function SectionNavigationRail() {
     }
 
     return (
-        <section className="border-b border-soft bg-surface-elevated/90 shadow-[0_10px_28px_-24px_rgba(26,51,82,0.35)] backdrop-blur">
+        <section className="border-b border-slate-800/70 bg-slate-950/80 text-xs text-slate-400 backdrop-blur">
             <div className="container-main py-3">
                 <div className="flex flex-col gap-3 md:items-start items-center text-center md:text-left">
                     {breadcrumbs.length > 0 ? (
-                        <nav aria-label="Breadcrumb" className="overflow-x-auto max-w-full">
-                            <ol className="flex min-w-max items-center justify-center gap-1.5 text-sm text-body md:justify-start">
+                        <nav
+                            aria-label="Breadcrumb"
+                            className="max-w-full overflow-x-auto"
+                        >
+                            <ol className="flex min-w-0 flex-wrap items-center justify-center gap-1.5 gap-y-1 text-xs text-slate-400 md:justify-start">
                                 {breadcrumbs.map((crumb, index) => {
                                     const isCurrent = index === breadcrumbs.length - 1;
 
                                     return (
                                         <li key={crumb.href} className="flex items-center gap-1.5">
-                                            {index > 0 ? <ChevronRight size={14} className="text-subtle/70" aria-hidden="true" /> : null}
+                                            {index > 0 ? <ChevronRight size={14} className="text-slate-600" aria-hidden="true" /> : null}
                                             {isCurrent ? (
-                                                <span aria-current="page" className="font-semibold text-strong">
+                                                <span aria-current="page" className="font-semibold text-slate-200">
                                                     {crumb.label}
                                                 </span>
                                             ) : (
                                                 <Link
                                                     href={crumb.href}
-                                                    className="rounded-md px-2 py-1 transition-colors hover:text-body"
+                                                    className="rounded-md px-2 py-1 transition-colors hover:text-amber-400"
                                                 >
                                                     {crumb.label}
                                                 </Link>

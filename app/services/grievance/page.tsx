@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
-import { FileText, Send, CheckCircle, AlertCircle, Search, ArrowRight, BookOpen, UploadCloud, ChevronLeft, ShieldCheck, X } from 'lucide-react';
+import { Send, CheckCircle, AlertCircle, Search, ArrowRight, BookOpen, UploadCloud, ChevronLeft, ChevronDown, X } from 'lucide-react';
 import {
     CAMPUSES,
     COLLEGE_INSTITUTES,
@@ -323,7 +323,7 @@ export default function GrievancePage() {
             <div className="absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full sg-glow-blue pointer-events-none" />
             <div className="absolute bottom-[-10%] left-[-5%] w-[30vw] h-[30vw] rounded-full sg-glow-gold pointer-events-none" />
 
-            <div className="container-main max-w-4xl relative z-10">
+            <div className="container-main max-w-3xl relative z-10">
                 <div className="flex flex-col sm:flex-row justify-between items-center mb-12 gap-4">
                     <Link href="/services" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800/40 hover:bg-slate-700/50 border border-white/10 text-sm font-medium text-slate-200 transition-all backdrop-blur-sm shadow-sm hover:shadow-md">
                         <ChevronLeft size={16} /> Back to Services
@@ -333,23 +333,22 @@ export default function GrievancePage() {
                     </Link>
                 </div>
 
-                <div className="text-center mb-12">
-                    <FileText className="mx-auto mb-5 text-rtu-gold drop-shadow-[0_0_15px_rgba(203,165,77,0.3)]" size={56} />
-                    <h1 className="text-3xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400 tracking-tight">
+                <header className="max-w-3xl mx-auto mb-8 text-left">
+                    <p className="text-xs font-medium uppercase tracking-wider text-amber-400/90">
+                        Student Services / Grievances
+                    </p>
+                    <h1 className="mt-2 text-2xl md:text-3xl font-bold text-white tracking-tight">
                         Student Grievance Form
                     </h1>
-                    <p className="text-base md:text-lg max-w-xl mx-auto text-slate-400 leading-relaxed">
+                    <p className="text-sm text-slate-400 mt-1">
                         Submit official grievances securely to the Student Council. The strictest confidentiality is maintained.
                     </p>
-                </div>
+                </header>
 
                 <form
                     onSubmit={handleSubmit}
-                    className="portal-panel grievance-form-shell p-6 sm:p-10 space-y-7"
+                    className="max-w-3xl mx-auto bg-slate-900/60 border border-slate-800/80 rounded-xl p-6 md:p-8 space-y-10"
                 >
-                    <p className="rounded-lg border border-sky-400/15 bg-sky-400/5 px-4 py-3 text-xs leading-5 text-sky-100/80">
-                        Draft fields stay in this browser tab for up to two hours. Attachments, account details, and tracking credentials are never saved.
-                    </p>
                     {/* hidden bot trap */}
                     <div className="is-hidden-offscreen" aria-hidden="true">
                         <label htmlFor="user_website_url">Website URL (leave blank)</label>
@@ -381,9 +380,12 @@ export default function GrievancePage() {
                     )}
 
                     {/* Section 1: Submission Mode */}
-                    <div className="grievance-section space-y-4">
-                        <h3 className="portal-eyebrow text-rtu-gold">1. Submission Privacy</h3>
-                        <div className="grievance-inset p-5">
+                    <section>
+                        <h2 className="text-base font-semibold text-white tracking-tight flex items-center gap-2 mb-4">
+                            <span className="font-mono text-xs text-amber-400">01</span>
+                            Submitter Privacy
+                        </h2>
+                        <div className="bg-slate-800/40 rounded-lg p-4">
                             <label className="flex items-center gap-3 cursor-pointer">
                                 <input
                                     type="checkbox"
@@ -399,7 +401,7 @@ export default function GrievancePage() {
                                         }
                                     }}
                                     disabled={!isAuthenticated || submitting}
-                                    className="h-4 w-4 rounded border-white/20 bg-black/50 text-rtu-blue focus:ring-rtu-blue"
+                                    className="h-4 w-4 rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-500/30 accent-amber-500"
                                 />
                                 <span className="text-sm font-medium text-white">Remain Anonymous</span>
                             </label>
@@ -417,7 +419,7 @@ export default function GrievancePage() {
                             )}
 
                             {isAnonymous && (
-                                <div className="mt-4 p-4 rounded-lg border border-white/5 bg-white/5">
+                            <div className="mt-4 p-4 rounded-lg bg-slate-950/40">
                                     <label className="flex items-center gap-3 cursor-pointer">
                                         <input
                                             type="checkbox"
@@ -430,7 +432,7 @@ export default function GrievancePage() {
                                                 }
                                             }}
                                             disabled={!isAuthenticated || submitting}
-                                            className="h-4 w-4 rounded border-white/20 bg-black/50 text-rtu-blue focus:ring-rtu-blue"
+                                            className="h-4 w-4 rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-500/30 accent-amber-500"
                                         />
                                         <span className="text-sm font-medium text-white">Receive optional updates anonymously</span>
                                     </label>
@@ -439,7 +441,7 @@ export default function GrievancePage() {
                                     </p>
 
                                     {wantsAnonymousUpdates && (
-                                        <div className="mt-4 pt-4 border-t border-white/10">
+                                    <div className="mt-4 pt-4">
                                             <label className="block text-sm font-medium mb-1.5 text-slate-200">
                                                 Temporary/Alias Email Address
                                             </label>
@@ -450,7 +452,7 @@ export default function GrievancePage() {
                                                 value={anonymousUpdateEmail}
                                                 onChange={(e) => setAnonymousUpdateEmail(e.target.value)}
                                                 disabled={!isAuthenticated || submitting}
-                                                className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:border-rtu-blue focus:ring-1 focus:ring-rtu-blue transition-colors text-sm"
+                                                className="w-full bg-slate-950/60 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors text-sm"
                                                 placeholder="alias@example.com"
                                             />
                                         </div>
@@ -467,7 +469,7 @@ export default function GrievancePage() {
                                     checked={wantsCopy}
                                     onChange={(e) => setWantsCopy(e.target.checked)}
                                     disabled={submitting}
-                                    className="h-4 w-4 rounded border-white/20 bg-black/50 text-rtu-blue focus:ring-rtu-blue"
+                                    className="h-4 w-4 rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-500/30 accent-amber-500"
                                 />
                                 <span className="text-sm font-medium text-white">Email me a receipt and tracking link <span className="text-slate-400 font-normal">(optional)</span></span>
                             </label>
@@ -478,14 +480,18 @@ export default function GrievancePage() {
                                 </p>
                             )}
                         </div>
-                    </div>
+                    </section>
 
                     {/* Section 2: Case Details */}
-                    <div className="grievance-section space-y-5">
-                        <h3 className="portal-eyebrow text-rtu-gold">2. Case Details</h3>
+                    <section>
+                        <h2 className="text-base font-semibold text-white tracking-tight flex items-center gap-2 mb-4">
+                            <span className="font-mono text-xs text-amber-400">02</span>
+                            Your Details
+                        </h2>
 
-                        {!isAnonymous && (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div className="space-y-4">
+                            {!isAnonymous && (
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-sm font-medium mb-1.5 text-slate-200">
                                         Full Name
@@ -498,7 +504,7 @@ export default function GrievancePage() {
                                         value={formData.name}
                                         onChange={e => setFormData({ ...formData, name: e.target.value })}
                                         disabled={!isAuthenticated || submitting}
-                                        className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:border-rtu-blue focus:ring-1 focus:ring-rtu-blue transition-colors text-sm"
+                                        className="w-full bg-slate-950/60 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors text-sm"
                                         placeholder="Juan Dela Cruz"
                                     />
                                 </div>
@@ -514,91 +520,103 @@ export default function GrievancePage() {
                                         value={formData.email}
                                         onChange={e => setFormData({ ...formData, email: e.target.value })}
                                         disabled={!isAuthenticated || submitting}
-                                        className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:border-rtu-blue focus:ring-1 focus:ring-rtu-blue transition-colors text-sm"
+                                        className="w-full bg-slate-950/60 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors text-sm"
                                         placeholder="2026-xxxxxx@rtu.edu.ph"
                                     />
                                 </div>
 
-                                <div>
-                                    <label className="block text-sm font-medium mb-1.5 text-slate-200">
-                                        Student ID
-                                    </label>
-                                    <input
-                                        type="text"
-                                        required
-                                        minLength={3}
-                                        maxLength={40}
-                                        value={formData.studentId}
-                                        onChange={e => setFormData({ ...formData, studentId: e.target.value })}
-                                        disabled={!isAuthenticated || submitting}
-                                        className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:border-rtu-blue focus:ring-1 focus:ring-rtu-blue transition-colors text-sm"
-                                        placeholder="2026-xxxxxx"
-                                    />
                                 </div>
-                            </div>
-                        )}
+                            )}
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            {!isAnonymous ? null : <div className="sm:col-span-2 hidden"></div>} {/* Spacer */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {!isAnonymous && (
+                                    <div>
+                                        <label className="block text-sm font-medium mb-1.5 text-slate-200">
+                                            Student ID
+                                        </label>
+                                        <input
+                                            type="text"
+                                            required
+                                            minLength={3}
+                                            maxLength={40}
+                                            value={formData.studentId}
+                                            onChange={e => setFormData({ ...formData, studentId: e.target.value })}
+                                            disabled={!isAuthenticated || submitting}
+                                            className="w-full bg-slate-950/60 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors text-sm"
+                                            placeholder="2026-xxxxxx"
+                                        />
+                                    </div>
+                                )}
 
-                            <div>
+                                <div>
                                 <label htmlFor="grievance-campus" className="block text-sm font-medium mb-1.5 text-slate-200">
                                     Campus
                                 </label>
-                                <select
-                                    id="grievance-campus"
-                                    aria-label="Campus"
-                                    required
-                                    value={formData.campus}
-                                    onChange={e => setFormData({ ...formData, campus: e.target.value as Campus })}
-                                    disabled={!isAuthenticated || submitting}
-                                    className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:border-rtu-blue focus:ring-1 focus:ring-rtu-blue transition-colors text-sm [&>option]:bg-slate-900"
-                                >
-                                    {CAMPUSES.map(campus => (
-                                        <option key={campus} value={campus}>{campus}</option>
-                                    ))}
-                                </select>
-                            </div>
+                                    <div className="relative">
+                                        <select
+                                            id="grievance-campus"
+                                            aria-label="Campus"
+                                            required
+                                            value={formData.campus}
+                                            onChange={e => setFormData({ ...formData, campus: e.target.value as Campus })}
+                                            disabled={!isAuthenticated || submitting}
+                                            className="w-full appearance-none bg-slate-950/60 border border-slate-700 rounded-lg px-4 py-2.5 pr-10 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors text-sm [&>option]:bg-slate-900"
+                                        >
+                                            {CAMPUSES.map(campus => (
+                                                <option key={campus} value={campus}>{campus}</option>
+                                            ))}
+                                        </select>
+                                        <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                                    </div>
+                                </div>
 
-                            <div className="sm:col-span-2">
+                                <div className="col-span-full">
                                 <label htmlFor="grievance-college" className="block text-sm font-medium mb-1.5 text-slate-200">
                                     College / Institute
                                 </label>
-                                <select
-                                    id="grievance-college"
-                                    aria-label="College or Institute"
-                                    required
-                                    value={formData.college}
-                                    onChange={e => setFormData({ ...formData, college: e.target.value as CollegeInstitute })}
-                                    disabled={!isAuthenticated || submitting}
-                                    className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:border-rtu-blue focus:ring-1 focus:ring-rtu-blue transition-colors text-sm [&>option]:bg-slate-900"
-                                >
-                                    {COLLEGE_INSTITUTES.map(college => (
-                                        <option key={college} value={college}>{college}</option>
-                                    ))}
-                                </select>
+                                    <div className="relative">
+                                        <select
+                                            id="grievance-college"
+                                            aria-label="College or Institute"
+                                            required
+                                            value={formData.college}
+                                            onChange={e => setFormData({ ...formData, college: e.target.value as CollegeInstitute })}
+                                            disabled={!isAuthenticated || submitting}
+                                            className="w-full appearance-none bg-slate-950/60 border border-slate-700 rounded-lg px-4 py-2.5 pr-10 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors text-sm [&>option]:bg-slate-900"
+                                        >
+                                            {COLLEGE_INSTITUTES.map(college => (
+                                                <option key={college} value={college}>{college}</option>
+                                            ))}
+                                        </select>
+                                        <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                                    </div>
+                                </div>
                             </div>
 
-                            <div>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div className="md:col-span-1">
                                 <label htmlFor="grievance-category" className="block text-sm font-medium mb-1.5 text-slate-200">
                                     Category
                                 </label>
-                                <select
-                                    id="grievance-category"
-                                    aria-label="Category"
-                                    required
-                                    value={formData.category}
-                                    onChange={e => setFormData({ ...formData, category: e.target.value as GrievanceCategory })}
-                                    disabled={!isAuthenticated || submitting}
-                                    className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:border-rtu-blue focus:ring-1 focus:ring-rtu-blue transition-colors text-sm [&>option]:bg-slate-900"
-                                >
-                                    {GRIEVANCE_CATEGORIES.map(cat => (
-                                        <option key={cat} value={cat}>{cat}</option>
-                                    ))}
-                                </select>
-                            </div>
+                                    <div className="relative">
+                                        <select
+                                            id="grievance-category"
+                                            aria-label="Category"
+                                            required
+                                            value={formData.category}
+                                            onChange={e => setFormData({ ...formData, category: e.target.value as GrievanceCategory })}
+                                            disabled={!isAuthenticated || submitting}
+                                            className="w-full appearance-none bg-slate-950/60 border border-slate-700 rounded-lg px-4 py-2.5 pr-10 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors text-sm [&>option]:bg-slate-900"
+                                        >
+                                            {GRIEVANCE_CATEGORIES.map(cat => (
+                                                <option key={cat} value={cat}>{cat}</option>
+                                            ))}
+                                        </select>
+                                        <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                                    </div>
+                                </div>
 
-                            <div>
+                                <div className="md:col-span-2">
                                 <label className="block text-sm font-medium mb-1.5 text-slate-200">
                                     Subject <span className="text-slate-400 font-normal">(optional)</span>
                                 </label>
@@ -608,65 +626,72 @@ export default function GrievancePage() {
                                     value={formData.subject}
                                     onChange={e => setFormData({ ...formData, subject: e.target.value })}
                                     disabled={!isAuthenticated || submitting}
-                                    className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:border-rtu-blue focus:ring-1 focus:ring-rtu-blue transition-colors text-sm"
+                                    className="w-full bg-slate-950/60 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors text-sm"
                                     placeholder="Brief subject line"
                                 />
                             </div>
-                        </div>
+                            </div>
 
-                        <div>
-                            <label className="block text-sm font-medium mb-1.5 text-slate-200">
-                                Complaint Narrative
-                            </label>
-                            <textarea
-                                required
-                                minLength={10}
-                                maxLength={5000}
-                                rows={6}
-                                value={formData.complaintNarrative}
-                                onChange={e => setFormData({ ...formData, complaintNarrative: e.target.value })}
-                                disabled={!isAuthenticated || submitting}
-                                className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:border-rtu-blue focus:ring-1 focus:ring-rtu-blue transition-colors text-sm resize-y"
-                                placeholder="Describe your grievance in extensive detail. Include dates, parties involved, and any past actions taken..."
-                            />
+                            <div>
+                                <label className="block text-sm font-medium mb-1.5 text-slate-200">
+                                    Complaint Narrative
+                                </label>
+                                <textarea
+                                    required
+                                    minLength={10}
+                                    maxLength={5000}
+                                    rows={6}
+                                    value={formData.complaintNarrative}
+                                    onChange={e => setFormData({ ...formData, complaintNarrative: e.target.value })}
+                                    disabled={!isAuthenticated || submitting}
+                                    className="w-full resize-y bg-slate-950/60 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors text-sm"
+                                    placeholder="Describe your grievance in extensive detail. Include dates, parties involved, and any past actions taken..."
+                                />
+                            </div>
                         </div>
-                    </div>
+                    </section>
 
                     {/* Section 3: Supporting Documents */}
-                    <div className="grievance-section space-y-4">
-                        <h3 className="portal-eyebrow text-rtu-gold">3. Supporting Evidence</h3>
-                        <div className="grievance-evidence-note p-4 text-sm text-amber-100/90">
+                    <section>
+                        <h2 className="text-base font-semibold text-white tracking-tight flex items-center gap-2 mb-4">
+                            <span className="font-mono text-xs text-amber-400">03</span>
+                            Supporting Evidence
+                        </h2>
+                        <div className="border-l-2 border-amber-500 bg-amber-500/5 pl-4 py-2.5 rounded-r-md text-sm text-amber-100/90">
                             <p className="font-semibold text-amber-200 mb-2">Submit evidence whenever possible.</p>
                             <p className="leading-relaxed">
                                 A grievance is easier to assess when it can establish a prima facie case, meaning there is enough initial evidence to show the complaint is credible on its face. Without evidence, the council may need to rely on similar submissions from other students, witness accounts, or later corroboration before it can formally acknowledge and act on the matter.
                             </p>
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="mt-4 space-y-4">
                             <div>
-                                <label htmlFor="grievance-reference-format" className="block text-xs font-medium mb-1 text-slate-400">Reference Format</label>
-                                <select
-                                    id="grievance-reference-format"
-                                    aria-label="Reference Format"
-                                    value={attachmentKind}
-                                    onChange={(e) => {
-                                        const nextKind = e.target.value as AttachmentKind;
-                                        setAttachmentKind(nextKind);
-                                        if (attachment) {
-                                            const ext = getFileExtension(attachment.name);
-                                            if (!ATTACHMENT_KIND_CONFIG[nextKind].extensions.has(ext)) {
-                                                setAttachment(null);
-                                                setAttachmentError(`Selected file was removed. Please choose ${ATTACHMENT_KIND_CONFIG[nextKind].label} files only.`);
-                                            } else {
-                                                setAttachmentError(null);
+                                <label htmlFor="grievance-reference-format" className="block text-xs font-medium mb-1 text-slate-400">Evidence Format</label>
+                                <div className="relative">
+                                    <select
+                                        id="grievance-reference-format"
+                                        aria-label="Evidence Format"
+                                        value={attachmentKind}
+                                        onChange={(e) => {
+                                            const nextKind = e.target.value as AttachmentKind;
+                                            setAttachmentKind(nextKind);
+                                            if (attachment) {
+                                                const ext = getFileExtension(attachment.name);
+                                                if (!ATTACHMENT_KIND_CONFIG[nextKind].extensions.has(ext)) {
+                                                    setAttachment(null);
+                                                    setAttachmentError(`Selected file was removed. Please choose ${ATTACHMENT_KIND_CONFIG[nextKind].label} files only.`);
+                                                } else {
+                                                    setAttachmentError(null);
+                                                }
                                             }
-                                        }
-                                    }}
-                                    disabled={!isAuthenticated || submitting}
-                                    className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:border-rtu-blue focus:ring-1 focus:ring-rtu-blue transition-colors text-sm [&>option]:bg-slate-900"
-                                >
-                                    <option value="document">{ATTACHMENT_KIND_CONFIG.document.label}</option>
-                                    <option value="image">{ATTACHMENT_KIND_CONFIG.image.label}</option>
-                                </select>
+                                        }}
+                                        disabled={!isAuthenticated || submitting}
+                                        className="w-full appearance-none bg-slate-950/60 border border-slate-700 rounded-lg px-3 py-2 pr-10 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors text-sm [&>option]:bg-slate-900"
+                                    >
+                                        <option value="document">{ATTACHMENT_KIND_CONFIG.document.label}</option>
+                                        <option value="image">{ATTACHMENT_KIND_CONFIG.image.label}</option>
+                                    </select>
+                                    <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                                </div>
                             </div>
 
                             <div>
@@ -681,7 +706,7 @@ export default function GrievancePage() {
                                 />
                                 <label
                                     htmlFor="grievance-attachment"
-                                    className="w-full min-h-[38px] bg-white/5 border border-white/20 border-dashed rounded-lg px-4 py-2 flex items-center justify-center gap-2 cursor-pointer hover:bg-white/10 hover:border-white/30 transition-all text-sm text-slate-200"
+                                    className="w-full min-h-[38px] bg-slate-950/40 border border-slate-700 border-dashed rounded-lg px-4 py-2 flex items-center justify-center gap-2 cursor-pointer hover:bg-slate-800/70 hover:border-slate-600 focus:outline-none focus-visible:border-amber-500/60 focus-visible:ring-1 focus-visible:ring-amber-500/30 transition-colors text-sm text-slate-200"
                                     role="button"
                                     tabIndex={0}
                                     onKeyDown={(e) => {
@@ -693,46 +718,39 @@ export default function GrievancePage() {
                                     <UploadCloud size={16} className="text-rtu-blue" />
                                     <span>{attachment ? 'Swap File' : 'Click to Upload'}</span>
                                 </label>
+                                <p className="text-xs text-slate-500 mt-1.5">
+                                    {ALL_ALLOWED_EXTENSIONS_NOTE} Maximum file capacity: 10MB.
+                                </p>
                             </div>
-                        </div>
-
-                        <div className="flex flex-col gap-1 text-xs text-slate-400">
-                            <p>{ALL_ALLOWED_EXTENSIONS_NOTE}</p>
-                            <p>Maximum file capacity: 10MB.</p>
                         </div>
 
                         {attachmentError && (
-                            <p className="text-xs text-red-400/90 bg-red-900/20 py-2 px-3 rounded border border-red-500/20">{attachmentError}</p>
+                            <p className="mt-4 text-xs text-red-400/90 bg-red-900/20 py-2 px-3 rounded border border-red-500/20">{attachmentError}</p>
                         )}
                         {attachment && !attachmentError && (
-                            <p className="text-xs text-green-400 bg-green-900/20 py-2 px-3 rounded border border-green-500/20 flex items-center gap-2">
+                            <p className="mt-4 text-xs text-green-400 bg-green-900/20 py-2 px-3 rounded border border-green-500/20 flex items-center gap-2">
                                 <CheckCircle size={14} /> Attached successfully: {attachment.name}
                             </p>
                         )}
-                    </div>
+                    </section>
 
                     {/* Section 4: Compliance & Submit */}
-                    <div className="grievance-section space-y-5">
-                        <div className="grievance-privacy-note p-5">
-                            <div className="flex items-start gap-4">
-                                <ShieldCheck className="text-sky-400 mt-1 shrink-0" size={24} />
-                                <div className="flex-1 space-y-3">
-                                    <h3 className="text-sky-300 font-semibold mb-1">Data Privacy Act & Legal Compliance</h3>
-                                    <p className="text-xs text-slate-300 leading-relaxed max-w-2xl">
-                                        In compliance with Republic Act No. 10173 (Data Privacy Act of 2012), the Rizal Technological University Supreme Student Council will securely collect and process your digital grievance forms solely for the purpose of dispute resolution, institutional reform, and organizational records. By submitting this form, you affirm that the details provided are accurate to the best of your knowledge and that you consent to our administrative processing.
-                                    </p>
-                                    <label className="flex items-center gap-3 cursor-pointer pt-3 pb-1 border-t border-sky-500/10 mt-3">
-                                        <input
-                                            type="checkbox"
-                                            checked={isPrivacyChecked}
-                                            onChange={(e) => setIsPrivacyChecked(e.target.checked)}
-                                            disabled={!isAuthenticated || submitting}
-                                            className="h-4 w-4 rounded border-sky-500/30 bg-black/50 text-sky-500 focus:ring-sky-500"
-                                        />
-                                        <span className="text-sm font-medium text-white">I have read and consent to the Data Privacy Act stipulations.</span>
-                                    </label>
-                                </div>
-                            </div>
+                    <section className="space-y-5">
+                        <div className="space-y-3">
+                            <h2 className="text-base font-semibold text-white tracking-tight">Data Privacy Act &amp; Legal Compliance</h2>
+                            <p className="text-xs text-slate-400 leading-relaxed">
+                                In compliance with Republic Act No. 10173 (Data Privacy Act of 2012), the Rizal Technological University Supreme Student Council will securely collect and process your digital grievance forms solely for the purpose of dispute resolution, institutional reform, and organizational records. By submitting this form, you affirm that the details provided are accurate to the best of your knowledge and that you consent to our administrative processing.
+                            </p>
+                            <label className="flex items-start gap-3 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    checked={isPrivacyChecked}
+                                    onChange={(e) => setIsPrivacyChecked(e.target.checked)}
+                                    disabled={!isAuthenticated || submitting}
+                                    className="mt-0.5 h-4 w-4 rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-500/30 accent-amber-500"
+                                />
+                                <span className="text-sm font-medium text-white">I have read and consent to the Data Privacy Act stipulations.</span>
+                            </label>
                         </div>
 
                         {/* Result Banner */}
@@ -767,17 +785,11 @@ export default function GrievancePage() {
                         <button
                             type="submit"
                             disabled={submitting || !isAuthenticated || !isPrivacyChecked}
-                            className={`w-full py-4 rounded-xl font-bold flex items-center justify-center gap-3 transition-all duration-300 shadow-[0_0_20px_rgba(30,58,138,0.3)]
-                                ${submitting
-                                    ? 'bg-slate-800 text-slate-400 cursor-not-allowed border border-white/10'
-                                    : !isPrivacyChecked || !isAuthenticated
-                                        ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-white/5'
-                                        : 'bg-rtu-blue hover:bg-blue-800 text-white border border-blue-400/30 hover:shadow-[0_0_30px_rgba(30,58,138,0.5)]'
-                                }`}
+                            className="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-3 px-4 rounded-lg transition-all disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-3"
                         >
                             {submitting ? (
                                 <>
-                                    <div className="w-5 h-5 border-2 border-slate-500 border-t-transparent rounded-full animate-spin" />
+                                    <div className="w-5 h-5 border-2 border-slate-700 border-t-transparent rounded-full animate-spin" />
                                     Encrypting & Submitting...
                                 </>
                             ) : (
@@ -790,7 +802,7 @@ export default function GrievancePage() {
                         <p className="text-center text-xs text-slate-500 mt-4">
                             Please ensure all inputs are accurate to avoid delays.
                         </p>
-                    </div>
+                    </section>
                 </form>
             </div>
             {typeof document !== 'undefined' && createPortal(

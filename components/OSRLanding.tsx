@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Scale, Megaphone, Heart, Users, ArrowRight } from 'lucide-react';
+import { Scale, Megaphone, Heart } from 'lucide-react';
 import BackLink from '@/components/BackLink';
 import OSRAnnouncementsSection from '@/components/OSRAnnouncementsSection';
 import { getOSRAnnouncementSlides } from '@/lib/osr-announcements';
@@ -36,7 +36,7 @@ export async function OSRLanding() {
                 </div>
                 <div className="container-main relative z-10 py-20 md:py-28">
                     <BackLink href="/student-government" label="Back to Student Government" className="mb-8 text-white/80 hover:text-white transition-colors mx-auto md:mx-0" />
-                    <div className="osr-hero-shell">
+                    <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1.2fr)_auto] md:gap-10">
                         <div className="osr-hero-copy text-center md:text-left">
                             <div className="mb-6 flex flex-col items-center gap-2 text-center md:items-start md:text-left">
                                 <div className="flex items-center gap-3" aria-hidden="true">
@@ -48,8 +48,8 @@ export async function OSRLanding() {
                                     Office of the Student Regent
                                 </span>
                             </div>
-                            <h1 className="mb-5 text-4xl font-bold leading-tight text-white md:text-5xl">
-                                The Voice of <span className="text-gradient-gold">Every Rizaliano</span>
+                            <h1 className="mb-5 text-3xl md:text-5xl font-bold tracking-tight text-white">
+                                The Voice of Every Rizaliano
                             </h1>
                             <p className="mb-8 max-w-xl text-lg text-white/70">
                                 The OSR represents the student body in the Board of Regents, advocating for student rights, welfare,
@@ -90,26 +90,16 @@ export async function OSRLanding() {
                 <div className="container-main relative z-10">
                     <div className="osr-principle-grid">
                         <article className="osr-principle-card" data-tone="gold">
-                            <div className="flex items-center gap-3" aria-hidden="true">
-                                <span className="h-px w-10 bg-gradient-to-r from-transparent via-[rgba(247,217,150,0.82)] to-[rgba(247,217,150,0)]" />
-                                <span className="h-2 w-2 rotate-45 border border-sky-300/70 bg-sky-300/15" />
-                                <span className="h-px w-14 bg-gradient-to-r from-[rgba(125,211,252,0.78)] to-transparent" />
-                            </div>
-                            <span className="portal-kicker mt-3 block">Mission</span>
-                            <h2 className="osr-principle-title">Advocate student interests at the regent level.</h2>
+                            <span className="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">Mission</span>
+                            <h2 className="mt-0 text-xl font-bold leading-tight text-white md:text-2xl">Advocate student interests at the regent level.</h2>
                             <p className="osr-principle-copy">
                                 The office brings student concerns into university governance, turns campus sentiment into formal policy input,
                                 and keeps representation connected to real student needs.
                             </p>
                         </article>
                         <article className="osr-principle-card" data-tone="sky">
-                            <div className="flex items-center gap-3" aria-hidden="true">
-                                <span className="h-px w-10 bg-gradient-to-r from-transparent via-[rgba(247,217,150,0.82)] to-[rgba(247,217,150,0)]" />
-                                <span className="h-2 w-2 rotate-45 border border-sky-300/70 bg-sky-300/15" />
-                                <span className="h-px w-14 bg-gradient-to-r from-[rgba(125,211,252,0.78)] to-transparent" />
-                            </div>
-                            <span className="portal-kicker mt-3 block">Vision</span>
-                            <h2 className="osr-principle-title">A responsive and accountable governance channel.</h2>
+                            <span className="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">Vision</span>
+                            <h2 className="mt-0 text-xl font-bold leading-tight text-white md:text-2xl">A responsive and accountable governance channel.</h2>
                             <p className="osr-principle-copy">
                                 The goal is practical representation: visible advocacy, transparent updates, and a direct line between the
                                 student body and the university&apos;s highest governing board.
@@ -136,24 +126,6 @@ export async function OSRLanding() {
                                 <p className="osr-mandate-copy">{pillar.desc}</p>
                             </article>
                         ))}
-                    </div>
-                </div>
-            </section>
-
-            <section className="portal-section-dark section">
-                <div className="portal-noise-overlay" aria-hidden="true" />
-                <div className="container-main relative z-10 text-center">
-                    <span className="portal-kicker">Directory</span>
-                    <h2 className="mt-4 text-3xl font-bold text-white md:text-4xl">Meet the officers behind the office</h2>
-                    <div className="osr-directory-card mx-auto">
-                        <Users size={48} className="osr-directory-icon" />
-                        <p className="osr-directory-title">OSR Officers</p>
-                        <p className="osr-directory-copy">
-                            View the current roster serving under the Office of the Student Regent.
-                        </p>
-                        <Link href="/directory" className="btn-primary osr-directory-link no-underline inline-flex items-center gap-2">
-                            View Directory <ArrowRight size={16} />
-                        </Link>
                     </div>
                 </div>
             </section>

@@ -103,7 +103,7 @@ export default async function HomeCoreActions() {
                             <h3 className="home-feature-title">{featuredAction.title}</h3>
                             <p className="home-feature-copy">{featuredAction.description}</p>
                             <Link href={featuredAction.href} className="home-feature-link inline-flex items-center gap-2 no-underline">
-                                Start case intake <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+                                Open <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                             </Link>
                         </div>
                     </article>

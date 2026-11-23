@@ -69,6 +69,9 @@ Auth access now has an opt-in DB repository path. `AUTH_ACCESS_SOURCE=sheets` pr
 | `/api/hub/commute/submit` | POST | Authenticated contribution | Auth + validation + same-origin POST | no-store | rate limit | 9/10 | Browser-authenticated contribution guarded. |
 | `/api/hub/commute/issue` | POST | Authenticated report | Auth + validation + same-origin POST | no-store | rate limit | 9/10 | Browser-authenticated issue report guarded. |
 | `/api/hub/commute/vote` | POST | Authenticated vote | Auth + validation + same-origin POST | no-store | rate limit | 9/10 | Browser-authenticated vote guarded. |
+| `/api/hub/commute/live` | GET, POST | Public aggregate + authenticated report | Public projection GET; RTU auth + Zod + same-origin POST | public short cache GET; no-store POST | write rate limit | 9/10 | Public response excludes reporter email and officer-only notes. |
+| `/api/hub/commute/live/confirm` | POST | Authenticated confirmation | RTU auth + Zod + same-origin POST | no-store | rate limit + uniqueness | 9/10 | Rejects self-confirmation, repeats, official alerts, and expired alerts. |
+| `/api/admin/commute-live` | GET, POST, PATCH | Neon officer-gated | Auth + active Neon officer record + same-origin mutations + Zod | no-store | rate limit | 9/10 | Publishes allowlisted official links and resolves/hides active reports. |
 | `/api/hub/commute/leaderboard` | GET | Public aggregate | Public | no-store | rate limit | 7/10 | Public aggregate; no user-specific cache expected. |
 | `/api/hub/guides` | GET | Public curated data | Public PDF/link validation | dynamic | rate limit | 7/10 | Public. Debug mode should remain dev-only. |
 | `/api/hub/guides/preview/[fileId]` | GET | Public file preview | File ID/resource key validation | public short cache | rate limit | 7/10 | Confirm only intended PDF previews are served. |
@@ -96,6 +99,7 @@ Auth access now has an opt-in DB repository path. `AUTH_ACCESS_SOURCE=sheets` pr
 | Proposal comments sheet | Leader-owned discussion | `/api/proposals/[id]/comments` | Submitter/tracking token/officer role, same-origin POST | 9/10 | Add runtime ownership denial tests. |
 | Classroom API | Google user-scoped education data | `/api/classroom/**` | Auth + leader mode + OAuth access token | 8/10 | Confirm least-privilege OAuth scopes remain necessary. |
 | Commute contribution sheets | Public-reviewed community data | `/api/hub/commute/**`, `/api/admin/routes` | Auth for mutations, same-origin POST/PATCH, officer moderation | 8/10 | Add behavior tests for moderation access. |
+| Commute pulse data | Student reports, private reporter identity/notes, public structured projection | `/api/hub/commute/live`, `/api/admin/commute-live` | Neon repository, RTU-authenticated writes, active officer moderation, automatic expiry | 9/10 | Deploy the additive migration before enabling the feed in a live environment. |
 | News/announcement sheets | Public content | `/api/news`, `/api/announcements`, webhook/sync | Public reads, signed automation writes | 8/10 | Ensure webhook/sync secrets remain required. |
 | Google Drive attachments/previews | Potentially sensitive files | Ticket/proposal uploads, guide/logo previews | Upload type/size checks, public previews by ID | 7/10 | Verify preview endpoints cannot serve unintended files. |
 

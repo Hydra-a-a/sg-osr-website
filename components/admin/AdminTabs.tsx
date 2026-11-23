@@ -94,7 +94,7 @@ export function AdminTabs({
                             }`}
                         >
                             {item.label}
-                            {typeof item.count === 'number' ? <span className="min-w-5 border border-white/10 bg-white/5 px-1.5 py-0.5 text-[0.65rem] text-slate-400">{item.count}</span> : null}
+                            {typeof item.count === 'number' ? <span className="min-w-5 rounded-sm border border-white/10 bg-white/5 px-1.5 py-0.5 text-[0.65rem] text-slate-400">{item.count}</span> : null}
                         </button>
                     );
                 })}

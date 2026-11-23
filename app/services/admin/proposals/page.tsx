@@ -206,14 +206,14 @@ export default function AdminProposalsPage() {
             key={`${proposal.rowNumber}-${proposal.title}`}
             type="button"
             onClick={() => selectProposal(proposal)}
-            className={`w-full text-left rounded-xl border p-4 transition ${isActive
-                ? 'border-blue-400/60 bg-blue-500/15'
-                : 'border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20'
+            className={`w-full rounded-md border-l-2 border-y border-r px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${isActive
+                ? 'border-amber-200 bg-amber-200/[0.08]'
+                : 'border-white/10 border-l-transparent bg-slate-900/30 hover:border-l-amber-200/60 hover:bg-white/[0.035]'
             }`}
         >
             <div className="flex items-center justify-between gap-3">
                 <p className="text-sm md:text-base font-semibold text-white line-clamp-1">{proposal.title || 'Untitled Proposal'}</p>
-                <span className="text-xs px-2 py-1 rounded-full bg-white/10 text-slate-200 border border-white/10">{proposal.status}</span>
+                <span className="rounded-sm border border-white/10 bg-white/5 px-2 py-1 text-xs text-slate-200">{proposal.status}</span>
             </div>
             <p className="mt-2 text-sm text-slate-300 line-clamp-1">{proposal.submitterName} • {proposal.projectType || 'N/A'}</p>
             <div className="mt-2 text-xs text-slate-400 flex flex-wrap gap-3">
@@ -395,7 +395,7 @@ export default function AdminProposalsPage() {
         >
 
                     <div className="admin-proposals-workspace mt-8">
-                        <div className="admin-proposals-queue min-h-0 w-full border border-white/10 bg-white/[0.04] p-5 md:p-6 shadow-[0_12px_36px_rgba(0,0,0,0.2)]">
+                        <div className="admin-proposals-queue min-h-0 w-full rounded-md border border-white/10 bg-slate-900/40 p-4 md:p-5">
                             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
                                 <h2 className="text-xl font-semibold text-white">Sheet-Synced Proposals</h2>
                                 <div className="flex w-full flex-col gap-2 sm:flex-row md:w-auto">
@@ -405,7 +405,7 @@ export default function AdminProposalsPage() {
                                             value={query}
                                             onChange={(event) => setQuery(event.target.value)}
                                             placeholder="Search submitter, title, status..."
-                                            className="w-full rounded-xl border border-white/10 bg-black/20 text-white placeholder:text-slate-500 pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                                            className="w-full rounded-md border border-white/10 bg-slate-950/40 py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/15"
                                         />
                                     </div>
                                     <AdminViewModeToggle value={viewMode} onChange={setViewMode} allLabel="All proposals" />
@@ -441,7 +441,7 @@ export default function AdminProposalsPage() {
                                             href={activeProposal.attachmentUrl}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="mb-4 inline-flex items-center gap-1.5 text-sm text-blue-200 hover:text-blue-100"
+                                            className="mb-4 inline-flex items-center gap-1.5 text-sm text-amber-100 hover:text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
                                         >
                                             Open attached proposal document <ExternalLink size={14} />
                                         </a>
@@ -453,7 +453,7 @@ export default function AdminProposalsPage() {
                                             <select
                                                 value={status}
                                                 onChange={(event) => setStatus(event.target.value as ProposalStatus)}
-                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/20 text-white px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                                                className="mt-1.5 w-full rounded-md border border-white/10 bg-slate-950/40 px-3 py-2.5 text-white outline-none focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/15"
                                             >
                                                 {STATUS_OPTIONS.map((option) => (
                                                     <option key={option} value={option} className="bg-slate-900">{option}</option>
@@ -467,13 +467,13 @@ export default function AdminProposalsPage() {
                                                 value={reviewNotes}
                                                 onChange={(event) => setReviewNotes(event.target.value)}
                                                 rows={8}
-                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/20 text-white px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/40 resize-none"
+                                                className="mt-1.5 w-full resize-none rounded-md border border-white/10 bg-slate-950/40 px-3 py-2.5 text-white outline-none focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/15"
                                                 placeholder="Document reviewer rationale and action items..."
                                             />
                                         </label>
 
                                         {/* Optional attachment for the review note */}
-                                        <div className="rounded-xl border border-white/10 bg-black/10 p-3">
+                                        <div className="rounded-md border border-white/10 bg-slate-950/25 p-3">
                                             <p className="text-xs font-medium text-slate-300 mb-2 flex items-center gap-1.5">
                                                 <Paperclip size={12} />
                                                 Supporting Document <span className="text-slate-500 font-normal">(optional — appended to thread)</span>
@@ -488,7 +488,7 @@ export default function AdminProposalsPage() {
                                             />
                                             <label
                                                 htmlFor="review-note-attachment"
-                                                className="inline-flex items-center gap-2 cursor-pointer rounded-lg border border-dashed border-white/20 bg-white/5 hover:bg-white/10 text-slate-300 text-xs px-3 py-2 transition"
+                                                className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-white/20 bg-white/5 px-3 py-2 text-xs text-slate-300 transition hover:bg-white/10 focus-within:ring-2 focus-within:ring-amber-200"
                                             >
                                                 <Paperclip size={13} />
                                                 {reviewAttachment ? reviewAttachment.name : 'Attach file...'}
@@ -509,7 +509,7 @@ export default function AdminProposalsPage() {
                                             type="button"
                                             onClick={handleSave}
                                             disabled={saving}
-                                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold px-4 py-3 transition"
+                                            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-amber-100/50 bg-amber-200 px-4 py-3 font-semibold text-slate-950 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 disabled:cursor-not-allowed disabled:opacity-60"
                                         >
                                             {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                                             Save Proposal Controls
@@ -521,11 +521,11 @@ export default function AdminProposalsPage() {
                     </div>
 
                     {activeProposal ? (
-                        <details open className="mt-6 border border-white/10 bg-white/[0.04] p-5 md:p-6 shadow-[0_12px_36px_rgba(0,0,0,0.2)]">
+                        <details open className="mt-6 rounded-md border border-white/10 bg-slate-900/40 p-4 md:p-5">
                             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 mb-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200">
                                 <div>
                                     <h2 className="text-xl font-semibold text-white flex items-center gap-2">
-                                        <MessageSquare size={18} className="text-blue-300" />
+                                        <MessageSquare size={18} className="text-amber-100" />
                                         Proposal Feedback Loop
                                     </h2>
                                     <p className="text-sm text-slate-400 mt-1">Officer replies, submitter follow-ups, and attachment links are all shown here.</p>
@@ -550,7 +550,7 @@ export default function AdminProposalsPage() {
                                         return (
                                             <div
                                                 key={comment.commentId}
-                                                className={`rounded-xl border p-4 ${isOfficer
+                                                className={`rounded-md border-l-2 border-y border-r p-4 ${isOfficer
                                                     ? 'border-emerald-400/25 bg-emerald-500/10'
                                                     : 'border-white/10 bg-white/5'
                                                 }`}
@@ -560,7 +560,7 @@ export default function AdminProposalsPage() {
                                                         <span className="text-sm font-semibold text-white">
                                                             {comment.authorName || (isOfficer ? 'OSR Officer' : activeProposal.submitterName || 'Submitter')}
                                                         </span>
-                                                        <span className={`text-[11px] px-2 py-0.5 rounded-full border ${isOfficer
+                                                        <span className={`rounded-sm border px-2 py-0.5 text-[11px] ${isOfficer
                                                             ? 'border-emerald-300/25 bg-emerald-300/15 text-emerald-100'
                                                             : 'border-white/10 bg-white/10 text-slate-200'
                                                         }`}>
@@ -575,7 +575,7 @@ export default function AdminProposalsPage() {
                                                         href={comment.attachmentUrl}
                                                         target="_blank"
                                                         rel="noreferrer"
-                                                        className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-blue-200 hover:text-blue-100"
+                                                        className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-amber-100 hover:text-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
                                                     >
                                                         <Paperclip size={14} />
                                                         Open attachment
@@ -594,12 +594,12 @@ export default function AdminProposalsPage() {
                                         value={replyMessage}
                                         onChange={(event) => setReplyMessage(event.target.value)}
                                         rows={5}
-                                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/20 text-white px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500/40 resize-none"
+                                        className="mt-1.5 w-full resize-none rounded-md border border-white/10 bg-slate-950/40 px-3 py-2.5 text-white outline-none focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/15"
                                         placeholder="Post a follow-up, request clarifications, or acknowledge submitted revisions..."
                                     />
                                 </label>
 
-                                <div className="rounded-xl border border-white/10 bg-black/10 p-4">
+                                <div className="rounded-md border border-white/10 bg-slate-950/25 p-4">
                                     <input
                                         ref={attachmentInputRef}
                                         type="file"
@@ -612,7 +612,7 @@ export default function AdminProposalsPage() {
                                             <p className="text-sm font-medium text-white">Optional attachment</p>
                                             <p className="text-xs text-slate-400 mt-1">Attach annotated files, review sheets, or decision documents.</p>
                                             {replyAttachment ? (
-                                                <p className="text-xs text-blue-200 mt-2">{replyAttachment.name}</p>
+                                                <p className="mt-2 text-xs text-amber-100">{replyAttachment.name}</p>
                                             ) : null}
                                             {replyAttachmentError ? (
                                                 <p className="text-xs text-red-300 mt-2">{replyAttachmentError}</p>
@@ -622,7 +622,7 @@ export default function AdminProposalsPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => attachmentInputRef.current?.click()}
-                                                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 text-white px-4 py-2.5 text-sm font-semibold hover:bg-white/10 transition"
+                                                className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
                                             >
                                                 <Paperclip size={15} />
                                                 Choose File
@@ -637,7 +637,7 @@ export default function AdminProposalsPage() {
                                                             attachmentInputRef.current.value = '';
                                                         }
                                                     }}
-                                                    className="rounded-xl border border-red-400/20 bg-red-500/10 text-red-100 px-4 py-2.5 text-sm font-semibold hover:bg-red-500/20 transition"
+                                                    className="rounded-md border border-red-400/20 bg-red-500/10 px-4 py-2.5 text-sm font-semibold text-red-100 transition hover:bg-red-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
                                                 >
                                                     Remove
                                                 </button>
@@ -650,7 +650,7 @@ export default function AdminProposalsPage() {
                                     type="button"
                                     onClick={handleReplySubmit}
                                     disabled={replySubmitting || !replyMessage.trim()}
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold px-4 py-3 transition"
+                                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-amber-100/50 bg-amber-200 px-4 py-3 font-semibold text-slate-950 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 disabled:cursor-not-allowed disabled:opacity-60"
                                 >
                                     {replySubmitting ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
                                     Send Officer Reply

@@ -19,7 +19,7 @@ export function parseHubGuideDriveFiles(files) {
         fileUrl,
         driveFileId: file.id,
         resourceKey: file.resourceKey || '',
-        category: 'Student Handbook & Guides',
+        category: 'Student Handbooks & Policies',
         publicDataJson: {
           viewUrl: fileUrl,
           embedUrl: fileUrl,
